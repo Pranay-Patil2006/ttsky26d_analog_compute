@@ -398,6 +398,41 @@ for it in range(80):
         hist[n] = hist.get(n, 0) + 1
     pres = min(pres * 1.6, 1e4)
 
+# ---- stacked (shadow) met3 under met4 for supply / current-carrying nets: m3 || m4 halves series R.
+# Only on m3 nodes that are not blocked, not reserved and not used by any other net; the 1 um grid keeps
+# different nets >= 0.6 um apart, exactly as for the main router. Stitched with via3 every 4 nodes.
+SHADOW_NETS = ("VGND", "VDPWR", "ua[0]", "ua[1]", "ua[4]", "MN_TAIL_BIAS", "x1_i_v_out", "iv_net1")
+used3 = {(n[1], n[2]) for n, s_ in occ.items() if n[0] == 3 and s_}
+shadow = {}
+for net in SHADOW_NETS:
+    segs_ = []
+    for path in routes.get(net, []):
+        run = []
+        for n in path:
+            ok = (n[0] == 4 and hard_ok(3, n[1], n[2], net) and (n[1], n[2]) not in used3
+                  and all(RES.get((3, n[1] + a, n[2] + b), net) == net for a in (-1, 0, 1) for b in (-1, 0, 1)))
+            if ok and not (net not in ("VGND", "VDPWR") and n[2] <= UA_RISE + 1):
+                run.append(n)
+            else:
+                if len(run) >= 3: segs_.append(run)
+                run = []
+        if len(run) >= 3: segs_.append(run)
+    # keep runs that are straight-line connected (consecutive nodes adjacent)
+    clean = []
+    for run in segs_:
+        cur = [run[0]]
+        for a, b in zip(run, run[1:]):
+            if abs(a[1] - b[1]) + abs(a[2] - b[2]) == 1:
+                cur.append(b)
+            else:
+                if len(cur) >= 3: clean.append(cur)
+                cur = [b]
+        if len(cur) >= 3: clean.append(cur)
+    for run in clean:
+        for n in run:
+            used3.add((n[1], n[2]))
+    shadow[net] = clean
+
 # ------------------------------------------------------------------ emit tcl
 def um(v): return f"{v:.3f}um"
 T = []
@@ -417,6 +452,12 @@ for net, paths in routes.items():
                 via3(gx(a[1]), gx(a[2]))
             else:
                 wire("metal4" if a[0] == 4 else "metal3", (gx(a[1]), gx(a[2])), (gx(b[1]), gx(b[2])))
+for net, runs in shadow.items():
+    for run in runs:
+        for a, b in zip(run, run[1:]):
+            wire("metal3", (gx(a[1]), gx(a[2])), (gx(b[1]), gx(b[2])))
+        for k in sorted(set(list(range(0, len(run), 4)) + [len(run) - 1])):
+            via3(gx(run[k][1]), gx(run[k][2]))
     if net in stripe_nodes:          # stripe access: the stripe itself is the trunk
         pass
 def jog(nx, ny, x, y):
@@ -468,3 +509,28 @@ print("wire segments:", len(T))
 if over:
     for n in over:
         print("OVERUSED", n, occ[n], "RES", RES.get(n), "m4own", m4_owner.get(n[1:]))
+
+# ---- metrics: per-net routed length (um) and series resistance estimate (0.4 um wires)
+RSQ = {2: 0.125, 3: 0.047, 4: 0.047}     # sky130 met2/met3/met4 typical ohm/sq
+VIA_R = {2: 4.5, 3: 3.4}                   # via2 / via3 ohm per cut (one cut)
+with open(f"{ROOT}/layout/top/route_metrics.txt", "w") as mf:
+    tot = {}
+    for net in sorted(routes):
+        length = {}; vias = 0; r = 0.0
+        for path in routes[net]:
+            for a, b in zip(path, path[1:]):
+                if a[0] != b[0]:
+                    vias += 1; r += VIA_R[min(a[0], b[0])]
+                else:
+                    length[a[0]] = length.get(a[0], 0) + G
+                    sh = any(a in run_ and b in run_ for run_ in shadow.get(net, []))
+                    rr = RSQ[a[0]] * G / WIRE
+                    r += rr / 2 if sh else rr
+        for k, v in length.items():
+            tot[k] = tot.get(k, 0) + v
+        mf.write(f"{net:16s} len={sum(length.values()):7.1f} " +
+                 " ".join(f"m{k}={v:.0f}" for k, v in sorted(length.items())) + f" vias={vias} R~{r:.1f}ohm\n")
+    mf.write("TOTAL " + " ".join(f"m{k}={v:.0f}" for k, v in sorted(tot.items())) +
+             f" all={sum(tot.values()):.0f}um\n")
+for inst, b_ in sorted(inst_box.items(), key=lambda t: (t[1][1], t[1][0])):
+    print(f"BOX {inst:10s} x {b_[0]:7.2f}-{b_[2]:7.2f}  y {b_[1]:7.2f}-{b_[3]:7.2f}")

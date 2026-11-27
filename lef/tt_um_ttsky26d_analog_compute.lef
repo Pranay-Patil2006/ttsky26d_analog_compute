@@ -467,7 +467,7 @@ MACRO tt_um_ttsky26d_analog_compute
       LAYER met2 ;
         RECT 7.685 3.085 333.595 221.430 ;
       LAYER met3 ;
-        RECT 75.330 3.020 333.910 223.250 ;
+        RECT 4.750 3.020 333.910 223.250 ;
       LAYER met4 ;
         RECT 6.000 224.360 30.270 225.760 ;
         RECT 31.370 224.360 33.030 225.760 ;
