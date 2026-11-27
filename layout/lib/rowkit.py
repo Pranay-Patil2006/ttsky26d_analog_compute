@@ -207,7 +207,8 @@ class Block:
                 self._track(gn, ty[gn], cx)
         if kind == "p":
             ytp = max(s.ytop for isl, _ in out for s in isl)
-            self.wells.append((x0 - 200, yr - 145 - 250, x2 + 200, ytp + 250))
+            m = 650 if any(d.get("lvt") for d in segs) else 250   # TT lvtn.10: nwell encl. >= 0.38
+            self.wells.append((x0 - 200, yr - 145 - 250, x2 + 200, ytp + m))
         self.xmax = max(self.xmax, x2 + 300)
         self.y = (max(ty.values()) + 160 if ty else ytop) + 350 + 145
         return out

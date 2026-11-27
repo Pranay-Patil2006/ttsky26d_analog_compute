@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1795021097
+timestamp 1795818192
 << checkpaint >>
 rect 240 44701 51446 45554
 rect 240 30354 68042 44701
@@ -2234,7 +2234,7 @@ rect 54280 632 54288 696
 rect 54352 632 54440 696
 rect 54280 560 54440 632
 use aux  x_aux ../layout/blocks/aux/out
-timestamp 1795019020
+timestamp 1795818161
 transform 1 0 50540 0 1 31534
 box -40 80 16242 11907
 use combined  x_core ../layout/blocks/combined/out

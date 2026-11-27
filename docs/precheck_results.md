@@ -16,7 +16,7 @@
 | Cell name check | ✅ |
 | urpm/nwell check | ✅ |
 | hvtp/nwell check | ✅ |
-| lvtn/nwell check | ❌ Fail: Klayout nwell_lvtn failed with 5 DRC violations |
+| lvtn/nwell check | ✅ |
 | Analog pin check | ✅ |
 | Verilog syntax check | ✅ |
 
