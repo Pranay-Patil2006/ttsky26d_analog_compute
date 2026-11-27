@@ -21,6 +21,7 @@ from runmagic import build
 
 um = 1000
 b = Block("combined")
+BUS_X = int(os.environ.get("BUS_X", "108000"))   # centred m3 bus column (over the array, between the loop groups)
 W8 = 8 * um
 
 
@@ -113,6 +114,7 @@ b.mband("p", [dict(islands=[(["XM19"] * 5, "net6"), (["XM17"], "vdd"), (["XM19"]
 b.finish(["vdd_comp", "iz_lin", "iz_sq", "iy_sq", "ix_sq", "ix_lin", "iy_lin", "vt0", "GND",
           "const_curr", "vdd", "i_v_out", "out"],
          labels=["net1", "net2", "net3", "net4", "net5", "net6", "sq_out", "lin_out"],
-         widths={"vdd": 1500, "vdd_comp": 1500, "GND": 1500, "out": 1000, "i_v_out": 1000})
+         widths={"vdd": 1500, "vdd_comp": 1500, "GND": 1500, "out": 1000, "i_v_out": 1000},
+         bus_x=BUS_X)
 log = build(b.lay, os.path.join(HERE, "out"), extract=True)
 print("\n".join(l for l in log.splitlines() if "DRC_TOTAL" in l or "rror" in l))

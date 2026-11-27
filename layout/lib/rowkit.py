@@ -61,7 +61,7 @@ class Block:
         ty = {n: ytop + 400 + i * TP for i, n in enumerate(nets)}
         for n in nets:
             xs = strips_to_track(lay, s, n, ty[n]) if n in strips else []
-            self._track(n, ty[n], min(xs) if xs else None)
+            self._track(n, ty[n], xs or None)
         # gate strap -> gate track
         xa, xb, yc = s.strap[(gate, "top")]
         cx = xb - 145
@@ -108,7 +108,7 @@ class Block:
             for n in dict.fromkeys(strips):
                 if n in ty:
                     xs = strips_to_track(lay, s, n, ty[n])
-                    self._track(n, ty[n], min(xs))
+                    self._track(n, ty[n], xs)
             xa, xb, yc = s.strap[(g, "top")]
             cx = xb - 145
             lay.mcon(cx, yc)
@@ -196,7 +196,7 @@ class Block:
                 for n in dict.fromkeys(s.strips):
                     if n in ty:
                         xs = strips_to_track(lay, s, n, ty[n])
-                        self._track(n, ty[n], min(xs))
+                        self._track(n, ty[n], xs)
             for gn, (cx, yc) in exits.items():
                 lay.mcon(cx, yc)
                 if gn == body:          # gate tied to the body rail (e.g. dummies)
@@ -247,7 +247,7 @@ class Block:
             g, sn_, dn = dv[:3]
             for n in (sn_, dn):
                 xs = strips_to_track(lay, s, n, ty[n])
-                self._track(n, ty[n], min(xs))
+                self._track(n, ty[n], xs)
             tx, tyy = s.tail
             lay.mcon(tx, tyy)
             lay.rect("metal1", tx - 130, tyy, tx + 130, ty[g])
@@ -263,20 +263,28 @@ class Block:
     def _rail(self, net, x1, x2, y):
         self.conn.setdefault(net, []).append(("rail", x2, y))
 
-    def _track(self, net, y, xmin):
+    def _track(self, net, y, xs):
+        """register an m2 track; xs = x (or list of x) of the via1 drops onto it"""
+        if xs is None:
+            xs = []
+        elif not isinstance(xs, (list, tuple)):
+            xs = [xs]
         for t in self.tracks:
             if t[0] == net and t[1] == y:
-                if xmin is not None:
-                    t[2] = xmin if t[2] is None else min(t[2], xmin)
+                if xs:
+                    t[2] = min(xs) if t[2] is None else min(t[2], min(xs))
+                    t[3] = max(xs) if t[3] is None else max(t[3], max(xs))
                 return
-        self.tracks.append([net, y, xmin])
+        self.tracks.append([net, y, min(xs) if xs else None, max(xs) if xs else None])
 
     # ------------------------------------------------------------- finish
-    def finish(self, ports, labels=(), widths=None):
+    def finish(self, ports, labels=(), widths=None, bus_x=None):
         """ports: ordered list of port nets (symbol order). labels: extra internal net names."""
         lay = self.lay
         nets = list(dict.fromkeys([t[0] for t in self.tracks] + list(self.conn)))
-        xb0 = self.xmax + 1500
+        # bus column: right of the rows (default) or at bus_x over the devices (m3 only, devices use
+        # li/m1/m2) so m2 tracks run both ways and are about half as long
+        xb0 = self.xmax + 1500 if bus_x is None else bus_x
         widths = widths or {}
         busx, xc = {}, xb0
         for n in nets:                       # wide buses for supplies / high-current nets
@@ -284,9 +292,11 @@ class Block:
             busx[n] = xc + (w - M3_W) // 2
             xc += BUS_P + (w - M3_W)
         ys = {n: [] for n in nets}
-        for net, y, xmin in self.tracks:
+        for net, y, xmin, xmax in self.tracks:
             x = busx[net]
-            lay.rect("metal2", (xmin if xmin is not None else x) - 160, y - 150, x + 200, y + 150)
+            lo = min(x, xmin) if xmin is not None else x
+            hi = max(x, xmax) if xmax is not None else x
+            lay.rect("metal2", lo - 160, y - 150, hi + 200, y + 150)
             lay.via2(x, y)
             ys[net].append(y)
         for net, items in self.conn.items():

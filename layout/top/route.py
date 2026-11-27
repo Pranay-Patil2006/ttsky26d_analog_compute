@@ -46,11 +46,11 @@ PLACE = {
     "x_aux": ("aux", (252.5, 158.0), {n: n for n in (
         "VDPWR VGND MN_TAIL_BIAS Vbranch1 Vbranch2 Vbranch3 x1_iy_lin x1_ix_lin x1_iy_sq x1_ix_sq "
         "x1_iz_sq x1_iz_lin vi_vmir vi_net1 vi_net2").split()}),
-    "x_ota_vi": (OTA, (214.0, 3.0), dict(VDD="VDPWR", EN="VDPWR", VINN="vi_net2", VOUT="vi_net1",
+    "x_ota_vi": (OTA, (192.0, 3.0), dict(VDD="VDPWR", EN="VDPWR", VINN="vi_net2", VOUT="vi_net1",
         VINP="ua[3]", MN_TAIL_BIAS="MN_TAIL_BIAS", GNDA="VGND")),
-    "x_ota_iv": (OTA, (214.0, 56.0), dict(VDD="VDPWR", EN="VDPWR", VINN="MN_TAIL_BIAS", VOUT="iv_net1",
+    "x_ota_iv": (OTA, (192.0, 56.0), dict(VDD="VDPWR", EN="VDPWR", VINN="MN_TAIL_BIAS", VOUT="iv_net1",
         VINP="x1_i_v_out", MN_TAIL_BIAS="MN_TAIL_BIAS", GNDA="VGND")),
-    "x_pas": ("passives", (214.0, 108.0), dict(vi_vmir="vi_vmir", vi_net1="vi_net1", VGND="VGND",
+    "x_pas": ("passives", (192.0, 108.0), dict(vi_vmir="vi_vmir", vi_net1="vi_net1", VGND="VGND",
         vi_net2="vi_net2", x1_i_v_out="x1_i_v_out", VDPWR="VDPWR", ua2="ua[2]", iv_net1="iv_net1")),
 }
 # TT pins (template): analog pins on the bottom (met4 stubs drawn to y=5), digital pins on top
@@ -400,8 +400,8 @@ for it in range(80):
 
 # ---- stacked (shadow) met3 under met4 for supply / current-carrying nets: m3 || m4 halves series R.
 # Only on m3 nodes that are not blocked, not reserved and not used by any other net; the 1 um grid keeps
-# different nets >= 0.6 um apart, exactly as for the main router. Stitched with via3 every 4 nodes.
-SHADOW_NETS = ("VGND", "VDPWR", "ua[0]", "ua[1]", "ua[4]", "MN_TAIL_BIAS", "x1_i_v_out", "iv_net1")
+# different nets >= 0.6 um apart, exactly as for the main router. Stitched with via3 on every node.
+SHADOW_NETS = ["VGND", "VDPWR"] + sorted(n for n in routes if n not in ("VGND", "VDPWR"))  # all nets
 used3 = {(n[1], n[2]) for n, s_ in occ.items() if n[0] == 3 and s_}
 shadow = {}
 for net in SHADOW_NETS:
@@ -456,7 +456,7 @@ for net, runs in shadow.items():
     for run in runs:
         for a, b in zip(run, run[1:]):
             wire("metal3", (gx(a[1]), gx(a[2])), (gx(b[1]), gx(b[2])))
-        for k in sorted(set(list(range(0, len(run), 4)) + [len(run) - 1])):
+        for k in range(len(run)):          # via3 on every grid node: redundant cuts, lowest R
             via3(gx(run[k][1]), gx(run[k][2]))
     if net in stripe_nodes:          # stripe access: the stripe itself is the trunk
         pass
