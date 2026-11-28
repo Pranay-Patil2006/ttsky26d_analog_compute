@@ -1,0 +1,6 @@
+.subckt corecap VDPWR x1_ix_sq x1_iz_sq x1_ix_lin x1_iz_lin
+XC0 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 L=4 W=16 nf=1 m=8
+XC1 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 L=4 W=16 nf=1 m=8
+XC2 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 L=4 W=16 nf=1 m=8
+XC3 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 L=4 W=16 nf=1 m=8
+.ends
