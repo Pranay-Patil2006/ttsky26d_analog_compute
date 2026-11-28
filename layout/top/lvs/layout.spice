@@ -280,6 +280,29 @@ X223 net7 VINP net1 VDD sky130_fd_pr__pfet_01v8_lvt ad=0.58 pd=4.29 as=0.58 ps=4
 X224 net7 VINP net1 VDD sky130_fd_pr__pfet_01v8_lvt ad=0.58 pd=4.29 as=0.58 ps=4.29 w=4 l=2
 .ends
 
+.subckt tiabias iv_vo MN_TAIL_BIAS VGND
+X0 iv_vo MN_TAIL_BIAS VGND VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X1 VGND MN_TAIL_BIAS iv_vo VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X2 VGND MN_TAIL_BIAS iv_vo VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X3 VGND MN_TAIL_BIAS iv_vo VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X4 iv_vo MN_TAIL_BIAS VGND VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X5 iv_vo MN_TAIL_BIAS VGND VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X6 VGND MN_TAIL_BIAS iv_vo VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X7 VGND MN_TAIL_BIAS iv_vo VGND sky130_fd_pr__nfet_01v8 ad=2.9 pd=20.58 as=1.45 ps=10.29 w=10 l=1
+X8 VGND MN_TAIL_BIAS iv_vo VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X9 VGND MN_TAIL_BIAS iv_vo VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X10 VGND MN_TAIL_BIAS iv_vo VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X11 iv_vo MN_TAIL_BIAS VGND VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X12 iv_vo MN_TAIL_BIAS VGND VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X13 iv_vo MN_TAIL_BIAS VGND VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X14 iv_vo MN_TAIL_BIAS VGND VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X15 iv_vo MN_TAIL_BIAS VGND VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=2.9 ps=20.58 w=10 l=1
+X16 VGND MN_TAIL_BIAS iv_vo VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X17 VGND MN_TAIL_BIAS iv_vo VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X18 iv_vo MN_TAIL_BIAS VGND VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+X19 iv_vo MN_TAIL_BIAS VGND VGND sky130_fd_pr__nfet_01v8 ad=1.45 pd=10.29 as=1.45 ps=10.29 w=10 l=1
+.ends
+
 .subckt combined vdd_comp iz_lin iz_sq iy_sq ix_sq ix_lin iy_lin vt0 GND const_curr
 + vdd i_v_out out
 X0 vdd net5 net6 vdd sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.29 as=1.16 ps=8.58 w=4 l=2
@@ -685,13 +708,52 @@ X54 c_net1 c_net1 VGND VGND sky130_fd_pr__nfet_01v8_lvt ad=0.145 pd=1.29 as=0.14
 X55 Vbranch2 b3 VGND VGND sky130_fd_pr__nfet_01v8 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=7
 .ends
 
-.subckt passives vi_vmir vi_net1 VGND vi_net2 x1_i_v_out VDPWR ua2 iv_net1 ua2_uq0
-+ ua2_uq1 iv_net1_uq0
-X0 ua2_uq1 x1_i_v_out VGND sky130_fd_pr__res_xhigh_po_1p41 l=20
-X1 ua2_uq0 iv_net1_uq0 sky130_fd_pr__cap_mim_m3_1 l=22 w=22
+.subckt passives vi_vmir vi_net1 iv_vo VGND vi_net2 x1_i_v_out VDPWR iv_cz iv_net1
++ ua2 iv_vo_uq0 iv_vo_uq1 iv_vo_uq2 iv_vo_uq3 ua2_uq0 iv_cz_uq0 x1_i_v_out_uq0 iv_net1_uq0
+X0 iv_vo_uq3 x1_i_v_out VGND sky130_fd_pr__res_xhigh_po_1p41 l=20
+X1 iv_vo iv_cz_uq0 sky130_fd_pr__cap_mim_m3_1 l=22 w=22
 X2 vi_net2 VGND VGND sky130_fd_pr__res_xhigh_po_1p41 l=34
-X3 ua2 iv_net1 VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.3
-X4 vi_vmir vi_net1 sky130_fd_pr__cap_mim_m3_1 l=22 w=22
+X3 iv_vo_uq0 x1_i_v_out_uq0 sky130_fd_pr__cap_mim_m3_1 l=16 w=16
+X4 iv_net1 iv_cz VGND sky130_fd_pr__res_xhigh_po_1p41 l=32
+X5 VGND ua2_uq0 sky130_fd_pr__cap_mim_m3_1 l=22 w=22
+X6 iv_vo_uq2 iv_net1_uq0 VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.3
+X7 ua2 iv_vo_uq1 VGND sky130_fd_pr__res_xhigh_po_1p41 l=7
+X8 vi_vmir vi_net1 sky130_fd_pr__cap_mim_m3_1 l=22 w=22
+.ends
+
+.subckt corecap VDPWR x1_ix_sq x1_iz_sq x1_ix_lin x1_iz_lin
+X0 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=4.64 pd=32.58 as=167.03999 ps=1.17288k w=16 l=4
+X1 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X2 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X3 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X4 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=4.64 pd=32.58 as=0 ps=0 w=16 l=4
+X5 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=4.64 pd=32.58 as=0 ps=0 w=16 l=4
+X6 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X7 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X8 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X9 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X10 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X11 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X12 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X13 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X14 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X15 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X16 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=4.64 pd=32.58 as=0 ps=0 w=16 l=4
+X17 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X18 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X19 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X20 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X21 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X22 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X23 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X24 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X25 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X26 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X27 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X28 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X29 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X30 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X31 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
 .ends
 
 .subckt tt_um_ttsky26d_analog_compute clk ena rst_n ua[0] ua[1] ua[2] ua[3] ua[4]
@@ -701,13 +763,14 @@ X4 vi_vmir vi_net1 sky130_fd_pr__cap_mim_m3_1 l=22 w=22
 + uio_out[0] uio_out[1] uio_out[2] uio_out[3] uio_out[4] uio_out[5] uio_out[6] uio_out[7]
 + uo_out[0] uo_out[1] uo_out[2] uo_out[3] uo_out[4] uo_out[5] uo_out[6] uo_out[7]
 + VDPWR VGND VDPWR_uq0
-Xx_idac_a ua[0] ui_in[1] ui_in[3] ui_in[2] ui_in[0] x_aux/Vbranch2 VGND x_idac_a/out
-+ idac_universal
 Xx_idac_b ua[0] ui_in[5] ui_in[7] ui_in[6] ui_in[4] x_aux/Vbranch1 VGND x_idac_b/out
++ idac_universal
+Xx_idac_a ua[0] ui_in[1] ui_in[3] ui_in[2] ui_in[0] x_aux/Vbranch2 VGND x_idac_a/out
 + idac_universal
 Xx_ota_vi VDPWR VDPWR x_pas/vi_net2 x_pas/vi_net1 ua[3] x_ota_iv/VINN VGND Rail_to_Rail_IP_OP_OTA_with_Intrenal_Bias
 Xx_idac_c ua[0] uio_in[1] uio_in[3] uio_in[2] uio_in[0] x_aux/Vbranch3 VGND x_idac_c/out
 + idac_universal
+Xx_tib x_tib/iv_vo x_ota_iv/VINN VGND tiabias
 Xx_core ua[1] x_core/iz_lin x_core/iz_sq x_idac_b/out x_core/ix_sq x_idac_a/out x_core/iy_lin
 + ua[5] VGND x_idac_c/out ua[1] x_ota_iv/VINP ua[4] combined
 Xx_aux VDPWR VGND x_ota_iv/VINN x_aux/Vbranch1 x_aux/Vbranch2 x_aux/Vbranch3 x_core/iy_lin
@@ -715,7 +778,9 @@ Xx_aux VDPWR VGND x_ota_iv/VINN x_aux/Vbranch1 x_aux/Vbranch2 x_aux/Vbranch3 x_c
 + x_pas/vi_vmir x_pas/vi_net1 x_pas/vi_net2 aux
 Xx_ota_iv VDPWR VDPWR x_ota_iv/VINN x_pas/iv_net1 x_ota_iv/VINP x_ota_iv/VINN VGND
 + Rail_to_Rail_IP_OP_OTA_with_Intrenal_Bias
-Xx_pas x_pas/vi_vmir x_pas/vi_net1 VGND x_pas/vi_net2 x_ota_iv/VINP VDPWR ua[2] x_pas/iv_net1
-+ ua[2] ua[2] x_pas/iv_net1 passives
+Xx_pas x_pas/vi_vmir x_pas/vi_net1 x_tib/iv_vo VGND x_pas/vi_net2 x_ota_iv/VINP VDPWR
++ x_pas/iv_cz x_pas/iv_net1 ua[2] x_tib/iv_vo x_tib/iv_vo x_tib/iv_vo x_tib/iv_vo
++ ua[2] x_pas/iv_cz x_ota_iv/VINP x_pas/iv_net1 passives
+Xx_ccap VDPWR x_core/ix_sq x_core/iz_sq x_idac_a/out x_core/iz_lin corecap
 .ends
 

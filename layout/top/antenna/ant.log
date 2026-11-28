@@ -18,15 +18,19 @@ Scaled tech values by 2 / 1 to match internal grid scaling
 Loading sky130A Device Generator Menu ...
 Loading "ant.tcl" from command line.
 Cell tt_um_ttsky26d_analog_compute read from path ../../../mag
-Cell passives read from path ../../../mag/../layout/blocks/passives/out
+tt_um_ttsky26d_analog_compute: 10000 rects
+tt_um_ttsky26d_analog_compute: 20000 rects
+Cell corecap read from path ../../../mag/../layout/blocks/corecap/out
 Cell Rail_to_Rail_IP_OP_OTA_with_Intrenal_Bias read from path ../../../mag/../xschem/ip/rail_to_rail_ota/layout/mag
+Cell passives read from path ../../../mag/../layout/blocks/passives/out
+Cell tiabias read from path ../../../mag/../layout/blocks/tiabias/out
+Cell aux read from path ../../../mag/../layout/blocks/aux/out
 Cell idac_universal read from path ../../../mag/../layout/blocks/idac_universal/out
 Cell combined read from path ../../../mag/../layout/blocks/combined/out
 combined: 10000 rects
-Cell aux read from path ../../../mag/../layout/blocks/aux/out
 Extracting ant_flat into ant_flat.ext:
-ant_flat: 86 warnings
-Total of 86 warnings.
+ant_flat: 118 warnings
+Total of 118 warnings.
 Reading extract file.
 Building flattened netlist.
 Running antenna checks.

@@ -174,8 +174,10 @@ vdd                                        |vdd
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
 Device classes combined and combined are equivalent.
+Flattening unmatched subcell tiabias in circuit tt_um_ttsky26d_analog_compute (0)(1 instance)
 Flattening unmatched subcell aux in circuit tt_um_ttsky26d_analog_compute (0)(1 instance)
 Flattening unmatched subcell passives in circuit tt_um_ttsky26d_analog_compute (0)(1 instance)
+Flattening unmatched subcell corecap in circuit tt_um_ttsky26d_analog_compute (0)(1 instance)
 Flattening unmatched subcell I_V_conv in circuit tt_um_ttsky26d_analog_compute (1)(1 instance)
 Flattening unmatched subcell V_I_complete in circuit tt_um_ttsky26d_analog_compute (1)(1 instance)
 Flattening unmatched subcell V_I in circuit tt_um_ttsky26d_analog_compute (1)(1 instance)
@@ -229,7 +231,7 @@ Cell tt_um_ttsky26d_analog_compute (1) disconnected node: uo_out[7]
 Cell tt_um_ttsky26d_analog_compute (1) disconnected node: clk
 Cell tt_um_ttsky26d_analog_compute (1) disconnected node: rst_n
 Cell tt_um_ttsky26d_analog_compute (1) disconnected node: ena
-Class tt_um_ttsky26d_analog_compute (0):  Merged 33 parallel devices.
+Class tt_um_ttsky26d_analog_compute (0):  Merged 80 parallel devices.
 Cell tt_um_ttsky26d_analog_compute (0) disconnected node: clk
 Cell tt_um_ttsky26d_analog_compute (0) disconnected node: ena
 Cell tt_um_ttsky26d_analog_compute (0) disconnected node: rst_n
@@ -284,15 +286,15 @@ Circuit 1: tt_um_ttsky26d_analog_compute   |Circuit 2: tt_um_ttsky26d_analog_com
 -------------------------------------------|-------------------------------------------
 idac_universal (3)                         |idac_universal (3)                         
 Rail_to_Rail_IP_OP_OTA_with_Intrenal_Bias  |Rail_to_Rail_IP_OP_OTA_with_Intrenal_Bias  
+sky130_fd_pr__nfet_01v8 (35->8)            |sky130_fd_pr__nfet_01v8 (35->8)            
 combined (1)                               |combined (1)                               
 sky130_fd_pr__pfet_01v8_lvt (5->2)         |sky130_fd_pr__pfet_01v8_lvt (5->2)         
-sky130_fd_pr__pfet_01v8 (18->12)           |sky130_fd_pr__pfet_01v8 (18->12)           
-sky130_fd_pr__nfet_01v8 (15->7)            |sky130_fd_pr__nfet_01v8 (15->7)            
+sky130_fd_pr__pfet_01v8 (50->16)           |sky130_fd_pr__pfet_01v8 (50->16)           
 sky130_fd_pr__nfet_01v8_lvt (19->3)        |sky130_fd_pr__nfet_01v8_lvt (19->3)        
-sky130_fd_pr__res_xhigh_po_1p41 (2)        |sky130_fd_pr__res_xhigh_po_1p41 (2)        
-sky130_fd_pr__cap_mim_m3_1 (2)             |sky130_fd_pr__cap_mim_m3_1 (2)             
-Number of devices: 34                      |Number of devices: 34                      
-Number of nets: 42                         |Number of nets: 42                         
+sky130_fd_pr__res_xhigh_po_1p41 (4)        |sky130_fd_pr__res_xhigh_po_1p41 (4)        
+sky130_fd_pr__cap_mim_m3_1 (4)             |sky130_fd_pr__cap_mim_m3_1 (4)             
+Number of devices: 43                      |Number of devices: 43                      
+Number of nets: 44                         |Number of nets: 44                         
 ---------------------------------------------------------------------------------------
 Netlists match uniquely with port errors.
 
@@ -302,23 +304,23 @@ Circuit 1: tt_um_ttsky26d_analog_compute   |Circuit 2: tt_um_ttsky26d_analog_com
 VDPWR                                      |VDPWR                                      
 VGND                                       |VGND                                       
 ua[1]                                      |ua[1]                                      
+ua[2]                                      |ua[2]                                      
 uio_in[1]                                  |uio_in[1]                                  
 uio_in[3]                                  |uio_in[3]                                  
 uio_in[2]                                  |uio_in[2]                                  
 uio_in[0]                                  |uio_in[0]                                  
 ui_in[5]                                   |ui_in[5]                                   
-ui_in[1]                                   |ui_in[1]                                   
 ui_in[7]                                   |ui_in[7]                                   
-ui_in[3]                                   |ui_in[3]                                   
 ui_in[6]                                   |ui_in[6]                                   
-ui_in[2]                                   |ui_in[2]                                   
 ui_in[4]                                   |ui_in[4]                                   
+ui_in[1]                                   |ui_in[1]                                   
+ui_in[3]                                   |ui_in[3]                                   
+ui_in[2]                                   |ui_in[2]                                   
 ui_in[0]                                   |ui_in[0]                                   
 ua[5]                                      |ua[5]                                      
 ua[4]                                      |ua[4]                                      
 ua[3]                                      |ua[3]                                      
 ua[0]                                      |ua[0]                                      
-ua[2]                                      |ua[2]                                      
 clk                                        |clk                                        
 ena                                        |ena                                        
 rst_n                                      |rst_n                                      
