@@ -1,0 +1,8 @@
+sch_aoff_v01 sch tt 27 vin 0.1 codes 1111,0000,1111 load 0p | Vout 0.5074 -> 0.5107 V | p-p before step 0.0 mV, 20-30us 0.271 mV
+sch_boff_v07 sch tt 27 vin 0.7 codes 0000,1111,0000 load 0p | Vout 1.5823 -> 1.5821 V | p-p before step 0.0 mV, 20-30us 0.0 mV
+sch_ff-40_v07 sch ff -40 vin 0.7 codes 0000,0000,1111 load 0p | Vout 1.4377 -> 1.4548 V | p-p before step 0.0 mV, 20-30us 0.0 mV
+sch_l20_v03 sch tt 27 vin 0.3 codes 0000,0000,1111 load 20p | Vout 0.8532 -> 0.8669 V | p-p before step 0.0 mV, 20-30us 0.0 mV
+sch_ss85_v01 sch ss 85 vin 0.1 codes 0000,0000,1111 load 0p | Vout 0.5842 -> 0.5968 V | p-p before step 0.0 mV, 20-30us 0.147 mV
+sch_tt_v01 sch tt 27 vin 0.1 codes 0000,0000,1111 load 0p | Vout 0.6000 -> 0.6116 V | p-p before step 0.0 mV, 20-30us 0.129 mV
+sch_tt_v03 sch tt 27 vin 0.3 codes 0000,0000,1111 load 0p | Vout 0.8532 -> 0.8669 V | p-p before step 0.0 mV, 20-30us 0.0 mV
+sch_tt_v07 sch tt 27 vin 0.7 codes 0000,0000,1111 load 0p | Vout 1.4816 -> 1.4992 V | p-p before step 0.0 mV, 20-30us 0.0 mV

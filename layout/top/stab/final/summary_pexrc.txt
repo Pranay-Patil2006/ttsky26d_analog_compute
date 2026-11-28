@@ -1,0 +1,7 @@
+pexrc_aoff_v01 pexrc tt 27 vin 0.1 codes 1111,0000,1111 load 0p | Vout 0.5156 -> 0.5107 V | p-p before step 4.659 mV, 20-30us 0.283 mV
+pexrc_ff-40_v07 pexrc ff -40 vin 0.7 codes 0000,0000,1111 load 0p | Vout 1.4354 -> 1.4524 V | p-p before step 0.326 mV, 20-30us 0.0 mV
+pexrc_l20_v03 pexrc tt 27 vin 0.3 codes 0000,0000,1111 load 20p | Vout 0.8529 -> 0.8667 V | p-p before step 1.302 mV, 20-30us 0.001 mV
+pexrc_ss85_v01 pexrc ss 85 vin 0.1 codes 0000,0000,1111 load 0p | Vout 0.5903 -> 0.5962 V | p-p before step 5.782 mV, 20-30us 0.295 mV
+pexrc_tt_v01 pexrc tt 27 vin 0.1 codes 0000,0000,1111 load 0p | Vout 0.6030 -> 0.6117 V | p-p before step 4.496 mV, 20-30us 0.198 mV
+pexrc_tt_v03 pexrc tt 27 vin 0.3 codes 0000,0000,1111 load 0p | Vout 0.8530 -> 0.8667 V | p-p before step 1.253 mV, 20-30us 0.001 mV
+pexrc_tt_v07 pexrc tt 27 vin 0.7 codes 0000,0000,1111 load 0p | Vout 1.4794 -> 1.4968 V | p-p before step 0.63 mV, 20-30us 0.001 mV

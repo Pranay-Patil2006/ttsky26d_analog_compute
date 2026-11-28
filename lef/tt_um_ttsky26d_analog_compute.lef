@@ -52,7 +52,6 @@ MACRO tt_um_ttsky26d_analog_compute
   PIN ua[2]
     DIRECTION INOUT ;
     USE SIGNAL ;
-    ANTENNADIFFAREA 0.580000 ;
     PORT
       LAYER met4 ;
         RECT 113.170 0.000 114.070 1.000 ;
@@ -442,7 +441,7 @@ MACRO tt_um_ttsky26d_analog_compute
     END
     PORT
       LAYER met4 ;
-        RECT 303.000 5.000 305.000 220.760 ;
+        RECT 265.000 5.000 267.000 220.760 ;
     END
   END VDPWR
   PIN VGND
@@ -454,20 +453,20 @@ MACRO tt_um_ttsky26d_analog_compute
     END
     PORT
       LAYER met4 ;
-        RECT 306.500 5.000 308.500 220.760 ;
+        RECT 268.500 5.000 270.500 220.760 ;
     END
   END VGND
   OBS
       LAYER nwell ;
-        RECT 7.500 13.015 314.910 220.035 ;
+        RECT 7.500 13.015 322.510 220.035 ;
       LAYER li1 ;
-        RECT 7.700 3.125 314.710 220.270 ;
+        RECT 7.700 3.125 331.500 220.270 ;
       LAYER met1 ;
         RECT 7.700 3.110 333.610 221.430 ;
       LAYER met2 ;
         RECT 7.685 3.085 333.595 221.430 ;
       LAYER met3 ;
-        RECT 4.750 2.750 333.910 223.250 ;
+        RECT 4.750 3.020 333.910 223.250 ;
       LAYER met4 ;
         RECT 6.000 224.360 30.270 225.760 ;
         RECT 31.370 224.360 33.030 225.760 ;
@@ -514,9 +513,9 @@ MACRO tt_um_ttsky26d_analog_compute
         RECT 144.530 224.360 146.190 225.760 ;
         RECT 147.290 224.360 333.610 225.760 ;
         RECT 6.000 221.160 333.610 224.360 ;
-        RECT 6.400 4.600 302.600 221.160 ;
-        RECT 305.400 4.600 306.100 221.160 ;
-        RECT 308.900 4.600 333.610 221.160 ;
+        RECT 6.400 4.600 264.600 221.160 ;
+        RECT 267.400 4.600 268.100 221.160 ;
+        RECT 270.900 4.600 333.610 221.160 ;
         RECT 6.000 1.400 333.610 4.600 ;
         RECT 6.000 0.800 16.170 1.400 ;
         RECT 17.870 0.800 35.490 1.400 ;

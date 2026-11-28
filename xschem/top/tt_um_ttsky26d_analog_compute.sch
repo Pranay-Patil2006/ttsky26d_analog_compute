@@ -397,3 +397,51 @@ model=pfet_01v8
 spiceprefix=X
 }
 C {noconn.sym} 160 820 0 0 {name=l2}
+C {sky130_fd_pr/pfet3_01v8.sym} 4000 -400 0 0 {name=MCC0
+L=4
+W=16
+body=VDPWR
+nf=1
+mult=8
+model=pfet_01v8
+spiceprefix=X
+}
+C {lab_pin.sym} 3980 -400 0 0 {name=lcc0 sig_type=std_logic lab=x1_ix_sq}
+C {lab_pin.sym} 4020 -430 0 0 {name=lcc1 sig_type=std_logic lab=VDPWR}
+C {lab_pin.sym} 4020 -370 0 0 {name=lcc2 sig_type=std_logic lab=VDPWR}
+C {sky130_fd_pr/pfet3_01v8.sym} 4200 -400 0 0 {name=MCC1
+L=4
+W=16
+body=VDPWR
+nf=1
+mult=8
+model=pfet_01v8
+spiceprefix=X
+}
+C {lab_pin.sym} 4180 -400 0 0 {name=lcc3 sig_type=std_logic lab=x1_iz_sq}
+C {lab_pin.sym} 4220 -430 0 0 {name=lcc4 sig_type=std_logic lab=VDPWR}
+C {lab_pin.sym} 4220 -370 0 0 {name=lcc5 sig_type=std_logic lab=VDPWR}
+C {sky130_fd_pr/pfet3_01v8.sym} 4400 -400 0 0 {name=MCC2
+L=4
+W=16
+body=VDPWR
+nf=1
+mult=8
+model=pfet_01v8
+spiceprefix=X
+}
+C {lab_pin.sym} 4380 -400 0 0 {name=lcc6 sig_type=std_logic lab=x1_ix_lin}
+C {lab_pin.sym} 4420 -430 0 0 {name=lcc7 sig_type=std_logic lab=VDPWR}
+C {lab_pin.sym} 4420 -370 0 0 {name=lcc8 sig_type=std_logic lab=VDPWR}
+C {sky130_fd_pr/pfet3_01v8.sym} 4600 -400 0 0 {name=MCC3
+L=4
+W=16
+body=VDPWR
+nf=1
+mult=8
+model=pfet_01v8
+spiceprefix=X
+}
+C {lab_pin.sym} 4580 -400 0 0 {name=lcc9 sig_type=std_logic lab=x1_iz_lin}
+C {lab_pin.sym} 4620 -430 0 0 {name=lcc10 sig_type=std_logic lab=VDPWR}
+C {lab_pin.sym} 4620 -370 0 0 {name=lcc11 sig_type=std_logic lab=VDPWR}

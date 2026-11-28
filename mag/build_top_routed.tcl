@@ -3,7 +3,7 @@
 set TOP tt_um_ttsky26d_analog_compute
 drc off
 snap internal
-foreach c {combined idac_universal aux passives} { addpath ../layout/blocks/$c/out }
+foreach c {combined idac_universal aux passives tiabias corecap} { addpath ../layout/blocks/$c/out }
 addpath ../xschem/ip/rail_to_rail_ota/layout/mag
 def read tt_analog_2x2.def
 cellname rename tt_um_template $TOP

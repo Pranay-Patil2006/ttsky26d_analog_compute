@@ -92,6 +92,14 @@ XM2 x1_iz_sq v_mir_out VDPWR VDPWR sky130_fd_pr__pfet_01v8 L=7 W=1 nf=1 ad=0.29 
 XM18 x1_iz_lin v_mir_out VDPWR VDPWR sky130_fd_pr__pfet_01v8 L=7 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0
 + sb=0 sd=0 mult=1
 * noconn #net5
+XMCC0 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 L=4 W=16 nf=1 ad=4.64 as=4.64 pd=32.58 ps=32.58 nrd=0.018125 nrs=0.018125
++ sa=0 sb=0 sd=0 mult=8 m=8
+XMCC1 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 L=4 W=16 nf=1 ad=4.64 as=4.64 pd=32.58 ps=32.58 nrd=0.018125 nrs=0.018125
++ sa=0 sb=0 sd=0 mult=8 m=8
+XMCC2 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 L=4 W=16 nf=1 ad=4.64 as=4.64 pd=32.58 ps=32.58 nrd=0.018125
++ nrs=0.018125 sa=0 sb=0 sd=0 mult=8 m=8
+XMCC3 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 L=4 W=16 nf=1 ad=4.64 as=4.64 pd=32.58 ps=32.58 nrd=0.018125
++ nrs=0.018125 sa=0 sb=0 sd=0 mult=8 m=8
 .ends
 
 * expanding   symbol:  blocks/idac_universal.sym # of pins=8
@@ -213,11 +221,17 @@ XMDG GND GND GND GND sky130_fd_pr__nfet_01v8 L=4 W=8 nf=1 ad=2.32 as=2.32 pd=16.
 *.iopin VDD
 *.iopin v_out
 *.iopin MN_TAIL_BIAS
-x1 VDD VDD vref net1 i_in MN_TAIL_BIAS GND Rail_to_Rail_IP_OP_OTA_with_Intrenal_Bias
-XM27 v_out net1 VDD VDD sky130_fd_pr__pfet_01v8 L=0.3 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
+x1 VDD VDD vref iv_g i_in MN_TAIL_BIAS GND Rail_to_Rail_IP_OP_OTA_with_Intrenal_Bias
+XM27 vo_i iv_g VDD VDD sky130_fd_pr__pfet_01v8 L=0.3 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
 + mult=1
-XR1 v_out i_in GND sky130_fd_pr__res_xhigh_po_1p41 L=20 mult=1
-XC2 v_out net1 sky130_fd_pr__cap_mim_m3_1 W=22 L=22 MF=1
+XR1 vo_i i_in GND sky130_fd_pr__res_xhigh_po_1p41 L=20 mult=1
+XC2 vo_i cz sky130_fd_pr__cap_mim_m3_1 W=22 L=22 MF=1
+XR2 iv_g cz GND sky130_fd_pr__res_xhigh_po_1p41 L=32 mult=1
+XC3 vo_i i_in sky130_fd_pr__cap_mim_m3_1 W=16 L=16 MF=1
+XR3 v_out vo_i GND sky130_fd_pr__res_xhigh_po_1p41 L=7 mult=1
+XC4 GND v_out sky130_fd_pr__cap_mim_m3_1 W=22 L=22 MF=1
+XM28 vo_i MN_TAIL_BIAS GND GND sky130_fd_pr__nfet_01v8 L=1 W=10 nf=1 ad=2.9 as=2.9 pd=20.58 ps=20.58 nrd=0.029 nrs=0.029 sa=0 sb=0
++ sd=0 mult=20 m=20
 .ends
 
 

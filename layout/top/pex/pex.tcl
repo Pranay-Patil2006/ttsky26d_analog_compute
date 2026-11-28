@@ -1,5 +1,5 @@
 # Full-chip PEX (flat, R+C) of tt_um_ttsky26d_analog_compute.  Run from layout/top/pex.
-foreach c {combined idac_universal aux passives} { addpath ../../blocks/$c/out }
+foreach c {combined idac_universal aux passives tiabias corecap} { addpath ../../blocks/$c/out }
 addpath ../../../xschem/ip/rail_to_rail_ota/layout/mag
 addpath ../../../mag
 load tt_um_ttsky26d_analog_compute

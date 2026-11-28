@@ -47,7 +47,7 @@ open(sys.argv[2], "w").write(txt2)
 PY
 cd $ROOT/mag
 cat > $D/ext.tcl <<TCL
-foreach c {combined idac_universal aux passives} { addpath ../layout/blocks/\$c/out }
+foreach c {combined idac_universal aux passives tiabias corecap} { addpath ../layout/blocks/\$c/out }
 addpath ../xschem/ip/rail_to_rail_ota/layout/mag
 load $TOP
 select top cell

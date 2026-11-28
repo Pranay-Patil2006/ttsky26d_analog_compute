@@ -23,7 +23,7 @@ run for this report are marked **not verified**.
 | Post-layout vs schematic, tt, Vin 0.1–0.7 V | max |ΔVout| over the sweep 3.9 mV (ideal pins); 500 Ω pins shift Vout@0.7 by −11.4 mV (PEX-RC) vs −7.6 mV (schematic) | T4 |
 | Process corners tt/ss/ff/sf/fs, post-layout | max |ΔVout| over the sweep ≤ 4.1 mV vs schematic in every corner | T6 |
 | Monte Carlo, temperature / supply PVT | **not re-run** for this layout (see §7) | — |
-| **Stability of the I→V (TIA) loop** | **FAILS — the output oscillates at ≈ 4.4 MHz, ≈ 0.6 V p-p**, in the schematic *and* in PEX-RC, with 0 / 5 / 20 pF on ua[2]. **Not tape-out ready until fixed** (§4.3) | 5 ns-resolution transients |
+| **Stability** (TIA loop + core input loops) | **FIXED 2026-11-28** — two independent oscillators found and compensated (`layout/top/stab/README.md`). AC loop gain of the TIA: PM ≥ 69°, GM ≥ 13.8 dB over 5 corners, −40/27/85 °C, Vin 0.1–0.7 V, 0–100 pF, codes. 5 ns transients with a 10 mV Vin step: schematic 0.00 mV p-p before the step, ≤ 0.27 mV slow-settling residue after; PEX-RC ≤ 0.3 mV after the step (was 0.6 V p-p). | `layout/top/stab/final/summary_*.txt` |
 
 ---
 
@@ -230,7 +230,7 @@ start-up transient (see §7).
 ![codes](../layout/top/pex/plots/codes_pre_vs_post.png)
 ![currents](../layout/top/pex/plots/pin_currents_pre_vs_post.png)
 
-### 4.3 Stability — critical finding
+### 4.3 Stability — critical finding (RESOLVED 2026-11-28, see `layout/top/stab/README.md`; the text below is the original finding)
 
 All transfer-curve simulations above use a slow Vin ramp with a 2 µs output step; they give the circuit's DC
 equilibrium but cannot represent oscillations faster than ~250 kHz. A dedicated check at 5 ns resolution

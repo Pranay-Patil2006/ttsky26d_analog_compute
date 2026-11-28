@@ -27,6 +27,8 @@ CELLS = {   # cell -> (mag path, gds path)
                        f"{ROOT}/layout/blocks/idac_universal/out/idac_universal.gds"),
     "aux": (f"{ROOT}/layout/blocks/aux/out/aux.mag", f"{ROOT}/layout/blocks/aux/out/aux.gds"),
     "passives": (f"{ROOT}/layout/blocks/passives/out/passives.mag", f"{ROOT}/layout/blocks/passives/out/passives.gds"),
+    "tiabias": (f"{ROOT}/layout/blocks/tiabias/out/tiabias.mag", f"{ROOT}/layout/blocks/tiabias/out/tiabias.gds"),
+    "corecap": (f"{ROOT}/layout/blocks/corecap/out/corecap.mag", f"{ROOT}/layout/blocks/corecap/out/corecap.gds"),
     "Rail_to_Rail_IP_OP_OTA_with_Intrenal_Bias": (f"{OTA_DIR}/mag/Rail_to_Rail_IP_OP_OTA_with_Intrenal_Bias.mag",
                                                   f"{OTA_DIR}/gds/Rail_to_Rail_IP_OP_OTA_with_Intrenal_Bias.gds"),
 }
@@ -51,13 +53,16 @@ PLACE = {
     "x_ota_iv": (OTA, (192.0, 56.0), dict(VDD="VDPWR", EN="VDPWR", VINN="MN_TAIL_BIAS", VOUT="iv_net1",
         VINP="x1_i_v_out", MN_TAIL_BIAS="MN_TAIL_BIAS", GNDA="VGND")),
     "x_pas": ("passives", (192.0, 108.0), dict(vi_vmir="vi_vmir", vi_net1="vi_net1", VGND="VGND",
-        vi_net2="vi_net2", x1_i_v_out="x1_i_v_out", VDPWR="VDPWR", ua2="ua[2]", iv_net1="iv_net1")),
+        vi_net2="vi_net2", x1_i_v_out="x1_i_v_out", VDPWR="VDPWR", ua2="ua[2]", iv_net1="iv_net1",
+        iv_vo="iv_vo", iv_cz="iv_cz")),
+    "x_tib": ("tiabias", (284.0, 3.0), dict(iv_vo="iv_vo", MN_TAIL_BIAS="MN_TAIL_BIAS", VGND="VGND")),
+    "x_ccap": ("corecap", (284.0, 19.5), {n: n for n in ("VDPWR x1_ix_sq x1_iz_sq x1_ix_lin x1_iz_lin").split()}),
 }
 # TT pins (template): analog pins on the bottom (met4 stubs drawn to y=5), digital pins on top
 UA_X = [152.26, 132.94, 113.62, 94.30, 74.98, 55.66]
 DIG_X = {f"ui_in[{i}]": 138.46 - 2.76 * i for i in range(8)}
 DIG_X.update({f"uio_in[{i}]": 116.38 - 2.76 * i for i in range(8)})
-STRIPES = [("VDPWR", 1.0), ("VGND", 4.0), ("VDPWR", 303.0), ("VGND", 306.5)]   # x of 2-um met4 stripes
+STRIPES = [("VDPWR", 1.0), ("VGND", 4.0), ("VDPWR", 265.0), ("VGND", 268.5)]   # x of 2-um met4 stripes
 
 
 def mag_ports(path):
@@ -139,17 +144,42 @@ for inst, (cell, _, pmap) in PLACE.items():
         lay_ = [q for q in mag_ports(CELLS[OTA][0]) if q[0] == name][0][1]
         pins[net].append((lay_, sx_ + ox, sy_ + oy, inst))
 print("OTA safe via spots:", {k: (round(v[0], 2), round(v[1], 2)) for k, v in OTA_SAFE.items()})
-# MIM top plates of passives block met4 (except their own net)
+# MIM top plates of passives block met4 (except their own net). Every capm rect of the passives cell is a MIM;
+# its met4 plate is the capm box shrunk by 0.5 um, and its net is the met4 pin label inside it.
 pox, poy = origin["x_pas"]
-MIM_TOP = {}
-for i in range(2):
-    x = 1.0 + i * 26.0
-    box_ = (pox + x + 0.5, poy + 1.5, pox + x + 21.5, poy + 22.5)
-    MIM_TOP["vi_vmir" if i == 0 else "ua[2]"] = box_
+def _capm(path):
+    out, cur = [], None
+    for l in open(path):
+        if l.startswith("<< "):
+            cur = l.split()[1]
+        elif cur == "mimcap" and l.startswith("rect "):
+            out.append(tuple(int(v) / 200 for v in l.split()[1:5]))
+    merged = True                       # magic splits a cap into tiles: merge touching rects
+    while merged:
+        merged = False
+        for i in range(len(out)):
+            for j in range(i + 1, len(out)):
+                A, B = out[i], out[j]
+                if A[0] <= B[2] and B[0] <= A[2] and A[1] <= B[3] and B[1] <= A[3]:
+                    out[i] = (min(A[0], B[0]), min(A[1], B[1]), max(A[2], B[2]), max(A[3], B[3]))
+                    del out[j]; merged = True; break
+            if merged:
+                break
+    return out
+MIM_TOP = []          # (net, plate box in top coordinates)
+for (a, b_, c, d) in _capm(CELLS["passives"][0]):
+    box_ = (pox + a + 0.5, poy + b_ + 0.5, pox + c - 0.5, poy + d - 0.5)
+    nets_ = [n for n, ps in pins.items() for p in ps
+             if p[0] == "metal4" and p[3] == "x_pas" and box_[0] <= p[1] <= box_[2] and box_[1] <= p[2] <= box_[3]]
+    if len(set(nets_)) != 1:
+        raise SystemExit(f"MIM at {box_}: top-plate net not unique: {nets_}")
+    MIM_TOP.append((nets_[0], box_))
     m4_block.append(("__MIM__", (box_[0] - 0.3, box_[1] - 0.3, box_[2] + 0.3, box_[3] + 0.3)))
-for net_, b_ in MIM_TOP.items():
+for net_ in {n for n, _ in MIM_TOP}:
     pins[net_] = [p for p in pins[net_] if not (p[0] == "metal4" and p[3] == "x_pas")]
+for net_, b_ in MIM_TOP:
     pins[net_].append(("mimtop", (b_[0] + b_[2]) / 2, b_[3], "x_pas"))
+print("MIMs:", [(n, tuple(round(v, 1) for v in b_)) for n, b_ in MIM_TOP])
 for i, x in enumerate(UA_X):
     pins.setdefault(f"ua[{i}]", []).append(("ua", x, 5.0, "pin"))
     m4_block.append((f"ua[{i}]", (x - 0.45, 0, x + 0.45, 5.0)))
