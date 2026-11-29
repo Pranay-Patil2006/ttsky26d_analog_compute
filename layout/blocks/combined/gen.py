@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""combined (v3, unit-cell common centroid per image_2026-11-18_213522026.png): translinear compute core.
+"""combined (v3, unit-cell common centroid per docs/images/floorplan_sketch.png): translinear compute core.
 Schematic: xschem/blocks/combined.sch
 Ports: vdd_comp iz_lin iz_sq iy_sq ix_sq ix_lin iy_lin vt0 GND const_curr vdd i_v_out out
 
@@ -33,7 +33,7 @@ def quad(A, B, a_t, b_t, ga, gb, pat, first, L=4 * um):
 
 
 # ---- translinear loops: unit-cell common-centroid arrays with a dummy ring
-# Squarer pattern and orientation map transcribed from image_2026-11-18_213522026.png (repo root).
+# Squarer pattern and orientation map transcribed from docs/images/floorplan_sketch.png.
 # A=XM1 (gate vt0, net1->ix_sq)  B=XM4 (gate iy_sq, net1->iy_sq)
 # C=XM5 (gate vt0, net2->sq_out) D=XM3 (gate iy_sq, net2->iz_sq)
 # R0 = source on the left, MY = drain on the left (mirrored unit).

@@ -313,15 +313,13 @@ When layout is finalized in Magic:
    drc count
    ```
    Ensure DRC count is **0**.
-2. **Netgen LVS Verification:**
+2. **LVS:**
    ```bash
-   netgen -batch lvs \
-     "/foss/designs/ttsky26d_analog_compute/work/layout.spice tt_um_ttsky26d_analog_compute" \
-     "/foss/designs/ttsky26d_analog_compute/xschem/netlists/tt_um_ttsky26d_analog_compute.subckt.spice tt_um_ttsky26d_analog_compute" \
-     /foss/pdks/sky130A/libs.tech/netgen/sky130A_setup.tcl \
-     /foss/designs/ttsky26d_analog_compute/lvs.report
+   layout/top/lvs_top.sh            # netgen, magic extraction of the .mag
+   layout/top/lvs_gds.sh            # netgen, magic extraction of the GDS
+   layout/scripts/klayout_checks.sh # KLayout DRC + TT precheck + KLayout LVS (PDK decks)
    ```
-   Confirm `Final result: Circuits match uniquely.`
+   Confirm `Circuits match uniquely.` (netgen) and `Netlists match.` (KLayout).
 
 3. **Adjacent Metal Rule Check:**
    Ensure `metal4` traces connect to pins `ua[0]` through `ua[5]` and extend at least $1\,\mu\text{m}$ inside the die boundary to satisfy the Tiny Tapeout precheck boundary ring intersection check. Ensure `ua[6]` and `ua[7]` have no metal.

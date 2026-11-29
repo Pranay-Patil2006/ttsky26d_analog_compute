@@ -129,7 +129,7 @@ met4 power stripes: VDPWR at x = 1 and 303 µm, VGND at x = 4 and 306.5 µm (2 �
 ### 3.3 Matching
 
 **Translinear core** (`layout/blocks/combined/gen.py`, rendered below): the squarer loop is placed exactly as the
-reference pattern `image_2026-11-18_213522026.png` (repo root) — a 4 × 20 unit-cell array
+reference pattern `docs/images/floorplan_sketch.png` — a 4 × 20 unit-cell array
 
 ```
 AABCDDCBAACCBDAADBCC      A = XM1 (vt0,  net1→ix_sq)   B = XM4 (iy_sq, net1→iy_sq)
