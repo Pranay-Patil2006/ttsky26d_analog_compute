@@ -1,0 +1,38 @@
+
+Circuit 1 cell sky130_fd_pr__nfet_01v8 and Circuit 2 cell sky130_fd_pr__nfet_01v8 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__nfet_01v8         |Circuit 2: sky130_fd_pr__nfet_01v8         
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__nfet_01v8 and sky130_fd_pr__nfet_01v8 are equivalent.
+
+Class tiabias (0):  Merged 19 parallel devices.
+Subcircuit summary:
+Circuit 1: tiabias                         |Circuit 2: tiabias                         
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (20->1)            |sky130_fd_pr__nfet_01v8 (20->1)            
+Number of devices: 1                       |Number of devices: 1                       
+Number of nets: 3                          |Number of nets: 3                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: tiabias                         |Circuit 2: tiabias                         
+-------------------------------------------|-------------------------------------------
+VGND                                       |VGND                                       
+iv_vo                                      |iv_vo                                      
+MN_TAIL_BIAS                               |MN_TAIL_BIAS                               
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes tiabias and tiabias are equivalent.
+
+Final result: Circuits match uniquely.
+.

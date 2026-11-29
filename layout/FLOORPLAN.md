@@ -76,6 +76,6 @@ remaining compaction targets are the IDAC (layout/gate ratio 4.5) and the core b
 ## Status 2026-11-18 (current)
 
 Superseded placement details above. Current placement, sizes, matching (unit-cell common-centroid core per
-`image_2026-11-18_213522026.png`), signoff and post-layout results: **docs/LAYOUT_VERIFICATION_REPORT.md** (tables
+`docs/images/floorplan_sketch.png`), signoff and post-layout results: **docs/LAYOUT_VERIFICATION_REPORT.md** (tables
 T2 and §3). Signoff: full-chip magic DRC 0, LVS match, antenna 0, TT precheck pass. **Blocking:** the I→V loop
 oscillates (report §4.3).

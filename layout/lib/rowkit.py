@@ -349,14 +349,18 @@ class Block:
                 lay.via1(x, y)
                 lay.via2(x, y)
                 ys[net].append(y)
+        self.bus_stub = 0
         ytop_all = max(max(v) for v in ys.values())
         ybot_all = min(min(v) for v in ys.values())
         for n in nets:
+            # each bus runs only between its own connections (no dangling met3); the top-level router
+            # lands its via3 inside this span
             y1, y2 = min(ys[n]), max(ys[n])
-            if n in ports:              # ports span the block height: the top level can tap them anywhere
-                y1, y2 = ybot_all, ytop_all
-            if y2 - y1 < 400:          # met3.6 min area on single-via buses
-                y2 = y1 + 400
+            if n in ports:
+                self.bus_stub += (ytop_all - ybot_all) - (y2 - y1)
+            if y2 - y1 < 2000:         # met3.6 min area, and room for the top-level via3 on its 1 um grid
+                c = (y1 + y2) // 2
+                y1, y2 = c - 1000, c + 1000
             lay.vwire("metal3", busx[n], y1 - 200, y2 + 200, widths.get(n, M3_W))
         for w in self.wells:
             lay.rect("nwell", *w)

@@ -1,0 +1,42 @@
+
+Circuit 1 cell sky130_fd_pr__pfet_01v8 and Circuit 2 cell sky130_fd_pr__pfet_01v8 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__pfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__pfet_01v8 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__pfet_01v8         |Circuit 2: sky130_fd_pr__pfet_01v8         
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__pfet_01v8 and sky130_fd_pr__pfet_01v8 are equivalent.
+
+Class corecap (0):  Merged 28 parallel devices.
+Subcircuit summary:
+Circuit 1: corecap                         |Circuit 2: corecap                         
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_01v8 (32->4)            |sky130_fd_pr__pfet_01v8 (32->4)            
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 5                          |Number of nets: 5                          
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: corecap                         |Circuit 2: corecap                         
+-------------------------------------------|-------------------------------------------
+x1_ix_sq                                   |x1_ix_sq                                   
+x1_iz_sq                                   |x1_iz_sq                                   
+x1_ix_lin                                  |x1_ix_lin                                  
+x1_iz_lin                                  |x1_iz_lin                                  
+VDPWR                                      |VDPWR                                      
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes corecap and corecap are equivalent.
+
+Final result: Circuits match uniquely.
+.

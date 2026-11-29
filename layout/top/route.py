@@ -52,7 +52,7 @@ PLACE = {
         VINP="ua[3]", MN_TAIL_BIAS="MN_TAIL_BIAS", GNDA="VGND")),
     "x_ota_iv": (OTA, (192.0, 56.0), dict(VDD="VDPWR", EN="VDPWR", VINN="MN_TAIL_BIAS", VOUT="iv_net1",
         VINP="x1_i_v_out", MN_TAIL_BIAS="MN_TAIL_BIAS", GNDA="VGND")),
-    "x_pas": ("passives", (192.0, 108.0), dict(vi_vmir="vi_vmir", vi_net1="vi_net1", VGND="VGND",
+    "x_pas": ("passives", (192.0, 109.5), dict(vi_vmir="vi_vmir", vi_net1="vi_net1", VGND="VGND",
         vi_net2="vi_net2", x1_i_v_out="x1_i_v_out", VDPWR="VDPWR", ua2="ua[2]", iv_net1="iv_net1",
         iv_vo="iv_vo", iv_cz="iv_cz")),
     "x_tib": ("tiabias", (284.0, 3.0), dict(iv_vo="iv_vo", MN_TAIL_BIAS="MN_TAIL_BIAS", VGND="VGND")),
@@ -313,6 +313,7 @@ finish, acc_nodes = [], {}
 def centroid(net):
     ps = pins[net]
     return sum(p[1] for p in ps) / len(ps), sum(p[2] for p in ps) / len(ps)
+BUS_EXT = []         # met3 bus extensions to a free via3 landing node
 for net in sorted(pins):
     for p in pins[net]:
         layer, x, y, inst = p
@@ -350,9 +351,35 @@ for net in sorted(pins):
                     if span:
                         y = j * G
                     break
+            if node is None and span:
+                # no free landing node on the bus itself: extend the bus (met3, same x) to the nearest
+                # free node, only where the extension clears all other met3/via geometry of the block
+                import math
+                ox_, oy_ = origin[inst]
+                cell_m3 = [(a + ox_, b + oy_, c + ox_, d + oy_) for (a, b, c, d) in
+                           _mag_rects(CELLS[PLACE[inst][0]][0], ("metal3", "via2", "via3"))
+                           if not (a + ox_ >= span[0] - 0.05 and c + ox_ <= span[2] + 0.05
+                                   and b + oy_ >= span[1] - 0.05 and d + oy_ <= span[3] + 0.05)]   # own bus pieces
+                outs = [j for j in range(math.floor(span[1]) - 8, math.ceil(span[3]) + 9)
+                        if j * G < span[1] + 0.3 or j * G > span[3] - 0.3]
+                for j in sorted(outs, key=lambda j: min(abs(j * G - span[1]), abs(j * G - span[3]))):
+                    e_lo, e_hi = min(j * G - 0.3, span[1]), max(j * G + 0.3, span[3])
+                    ext = (x - 0.25, e_lo, x + 0.25, e_hi)
+                    if any(r[0] < ext[2] + 0.3 and ext[0] - 0.3 < r[2] and r[1] < ext[3] + 0.3 and ext[1] - 0.3 < r[3]
+                           for r in cell_m3):
+                        continue
+                    i = gi(x)
+                    jb = [(i + d, j) for d in (-1, 0, 1)]
+                    if all((i + di, j + dj) not in taken for di in (-1, 0, 1) for dj in (-2, -1, 0, 1, 2)) \
+                            and hard_ok(4, i, j, net) and all(RES.get((4, a, b), net) == net for (a, b) in jb):
+                        node = (4, i, j); y = j * G
+                        BUS_EXT.append(ext)
+                        for jj in range(gi(e_lo), gi(e_hi) + 1):
+                            RES[(3, i, jj)] = net
+                        break
             if node is None:
                 raise SystemExit(f"no access for {net} at {p}")
-            geo = (kind, x, y)
+            geo = ("via3bus" if span else kind, x, y)
         taken.add(node[1:])
         for di in (-1, 0, 1):
             RES[(4, node[1] + di, node[2])] = net
@@ -396,8 +423,9 @@ def route_net(net, pres):
                 if m[0] != L:
                     base = 4.0
                 elif net.startswith(("ui_in", "uio_in")):
-                    # antenna: keep the long run of the bit lines on met3; met4 only at the ends
-                    base = 1.0 if m[0] == 3 else 6.0
+                    # antenna (ratio is checked per metal layer): split the long run of the bit lines
+                    # between met3 and met4 instead of putting nearly all of it on one layer
+                    base = 1.0 if m[0] == 3 else 2.0
                 else:
                     base = 1.5 if m[0] == 3 else 1.0
                 others = len(occ.get(m, set()) - {net})
@@ -484,8 +512,9 @@ def um(v): return f"{v:.3f}um"
 T = []
 def box(layer, x1, y1, x2, y2):
     T.append(f"box {um(min(x1,x2))} {um(min(y1,y2))} {um(max(x1,x2))} {um(max(y1,y2))}\npaint {layer}")
-def via3(x, y):
-    box("metal3", x - 0.25, y - 0.25, x + 0.25, y + 0.25); box("metal4", x - 0.19, y - 0.19, x + 0.19, y + 0.19)  # m3 pad 0.25 um2 (met3.6)
+def via3(x, y, m3hx=0.25):
+    # m3 pad 0.25 um2 (met3.6); on a block bus the pad is exactly the bus width (no overhang notches)
+    box("metal3", x - m3hx, y - 0.25, x + m3hx, y + 0.25); box("metal4", x - 0.19, y - 0.19, x + 0.19, y + 0.19)
     box("via3", x - 0.16, y - 0.16, x + 0.16, y + 0.16)
 def wire(layer, a, b):
     h = WIRE / 2
@@ -522,6 +551,8 @@ def jog(nx, ny, x, y):
         box("metal4", x - h, ny - h, x + h, ny + h)
 
 
+for (a, b, c, d) in BUS_EXT:
+    box("metal3", a, b, c, d)
 for net, geo, node in finish:
     kind, x, y = geo
     nx, ny = gx(node[1]), gx(node[2])
@@ -534,6 +565,8 @@ for net, geo, node in finish:
         wire("metal4", (x, 224.2), (x, 225.56))   # 225.76 die top - half wire
     elif kind == "via3":
         jog(nx, ny, x, y); via3(x, y)
+    elif kind == "via3bus":
+        jog(nx, ny, x, y); via3(x, y, m3hx=0.2)
     elif kind in ("stack1", "stack2"):
         jog(nx, ny, x, y); via3(x, y)
         box("metal3", x - 0.2, y - 0.2, x + 0.2, y + 0.2)
@@ -619,3 +652,14 @@ with open(f"{ROOT}/layout/top/route_metrics.txt", "w") as mf:
              f" all={sum(tot.values()):.0f}um\n")
 for inst, b_ in sorted(inst_box.items(), key=lambda t: (t[1][1], t[1][0])):
     print(f"BOX {inst:10s} x {b_[0]:7.2f}-{b_[2]:7.2f}  y {b_[1]:7.2f}-{b_[3]:7.2f}")
+
+# ---- stub check: every leaf of every routed net must be a pin access node or a stripe node
+_stubs = 0
+for _net, _paths in routes.items():
+    _adj = {}
+    for _p in _paths:
+        for _a, _b in zip(_p, _p[1:]):
+            _adj.setdefault(_a, set()).add(_b); _adj.setdefault(_b, set()).add(_a)
+    _term = set(map(tuple, acc_nodes.get(_net, []))) | set(map(tuple, stripe_nodes.get(_net, [])))
+    _stubs += sum(1 for _n, _s in _adj.items() if len(_s) == 1 and tuple(_n) not in _term)
+print("dangling route ends:", _stubs)

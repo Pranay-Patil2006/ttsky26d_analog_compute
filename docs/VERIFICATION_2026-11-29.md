@@ -130,7 +130,23 @@ Remaining singles are where a second cut does not fit without a rule violation o
 (dense OTA areas, gate contacts next to diffusion, pin landings). Diffusion contacts were not touched
 (extending them would change device S/D geometry).
 
-## 8. Not done
+## 8. Dangling interconnect removed
+
+Each block's met3 port bus used to be drawn over the full block height so the top-level router could tap it
+anywhere; most of that metal ran past the last connection. Buses now span only their own connections
+(min. 2 µm for the met3 area rule and a via3 landing); where a landing node on the bus is taken, the router
+extends the bus to the nearest free node only if the extension clears all other block geometry.
+Supporting changes: via3 landing pads on buses are bus-width (no notches), the passives block moved up 1.5 µm
+to widen the channel above the TIA OTA, and the code-bit lines split their run between met3 and met4
+(antenna ratio is per layer).
+
+* ~3,630 µm of dangling met3 removed; full-chip met3 area 7,597 → 5,931 µm² (−22 %).
+* Router check: 0 route ends that are not a pin, block connection or stripe.
+* GDS check (`layout/top/via_audit/stub_check.py`): no floating metal; no wire runs more than 2.0 µm past its
+  last via on any layer (was up to the full block height, ~137 µm in the core).
+* Magic DRC 0, KLayout DRC 0, TT precheck pass, antenna 0, netgen LVS (.mag and GDS) and KLayout LVS match.
+
+## 9. Not done
 
 * PEX was **not** re-extracted after the via additions and output ties (they only lower via resistance and
   add VGND metal; the power-up/temperature PEX runs use the extraction of 2026-11-28).

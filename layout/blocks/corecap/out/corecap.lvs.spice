@@ -1,0 +1,37 @@
+* NGSPICE file created from corecap.ext - technology: sky130A
+
+.subckt corecap VDPWR x1_ix_sq x1_iz_sq x1_ix_lin x1_iz_lin
+X0 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=4.64 pd=32.58 as=167.03999 ps=1.17288k w=16 l=4
+X1 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X2 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X3 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X4 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=4.64 pd=32.58 as=0 ps=0 w=16 l=4
+X5 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=4.64 pd=32.58 as=0 ps=0 w=16 l=4
+X6 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X7 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X8 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X9 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X10 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X11 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X12 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X13 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X14 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X15 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X16 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=4.64 pd=32.58 as=0 ps=0 w=16 l=4
+X17 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X18 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X19 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X20 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X21 VDPWR x1_ix_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X22 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X23 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X24 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X25 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X26 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X27 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X28 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X29 VDPWR x1_iz_sq VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X30 VDPWR x1_iz_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+X31 VDPWR x1_ix_lin VDPWR VDPWR sky130_fd_pr__pfet_01v8 ad=2.32 pd=16.29 as=0 ps=0 w=16 l=4
+.ends
+

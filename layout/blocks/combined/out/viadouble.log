@@ -1,2 +1,2 @@
-pass 0: single->doubled polycont 0/0 viali 28/31 via1 355/369 via2 64/85; DRC 40; dropped 13
-pass 1: single->doubled polycont 0/0 viali 28/31 via1 349/369 via2 57/85; DRC 0; dropped 0
+pass 0: single->doubled polycont 0/0 viali 28/31 via1 355/369 via2 65/85; DRC 40; dropped 13
+pass 1: single->doubled polycont 0/0 viali 28/31 via1 349/369 via2 58/85; DRC 0; dropped 0
