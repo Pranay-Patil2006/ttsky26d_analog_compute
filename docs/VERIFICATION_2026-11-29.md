@@ -119,6 +119,13 @@ Single-cut connections in the full-chip GDS (`layout/top/via_audit/via_audit.py`
 | via3 | 229 | 12 |
 | **total** | **2303** | **618 (−73 %)** |
 
+**Stitching of the stacked met3/met4 runs reduced (2026-11-29, later):** the top-level met3 laid under met4 wires
+was previously stitched with a via3 on every 1 µm grid node (3183 top-level via3). It is now stitched only at
+both ends of each run and every 10 µm (`STITCH` in `route.py`): 983 top-level via3, still ≥ 2 cuts per run.
+(The other 8725 via3 cuts in the GDS are the MIM-capacitor top-plate contact arrays inside `passives`.)
+Estimated route resistance rises slightly (VGND ≈ 92 Ω, VDPWR ≈ 57 Ω), i.e. < 20 mV at the worst-case
+210 µA — negligible. DRC (KLayout + magic), TT precheck, KLayout LVS and both netgen LVS re-run: all clean.
+
 Remaining singles are where a second cut does not fit without a rule violation or touching another net
 (dense OTA areas, gate contacts next to diffusion, pin landings). Diffusion contacts were not touched
 (extending them would change device S/D geometry).

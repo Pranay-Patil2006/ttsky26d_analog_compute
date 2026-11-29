@@ -13,7 +13,7 @@ iter 9: overused 1 failed []
 iter 10: overused 0 failed []
 via3 doubling: {'via3': [229, 217]}
 nets: 38 failed: [] overused: 0
-wire segments: 20219
+wire segments: 13619
 BOX x_core     x    8.00- 188.18  y    3.00- 140.67
 BOX x_ota_vi   x  192.00- 279.07  y    3.00-  50.20
 BOX x_tib      x  284.00- 313.93  y    3.00-  15.51

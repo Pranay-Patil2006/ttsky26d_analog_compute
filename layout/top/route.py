@@ -446,6 +446,7 @@ for it in range(80):
 # ---- stacked (shadow) met3 under met4 for supply / current-carrying nets: m3 || m4 halves series R.
 # Only on m3 nodes that are not blocked, not reserved and not used by any other net; the 1 um grid keeps
 # different nets >= 0.6 um apart, exactly as for the main router. Stitched with via3 on every node.
+STITCH = 10          # via3 pitch (grid nodes = um) on the stacked met3/met4 runs
 SHADOW_NETS = ["VGND", "VDPWR"] + sorted(n for n in routes if n not in ("VGND", "VDPWR"))  # all nets
 used3 = {(n[1], n[2]) for n, s_ in occ.items() if n[0] == 3 and s_}
 shadow = {}
@@ -501,7 +502,10 @@ for net, runs in shadow.items():
     for run in runs:
         for a, b in zip(run, run[1:]):
             wire("metal3", (gx(a[1]), gx(a[2])), (gx(b[1]), gx(b[2])))
-        for k in range(len(run)):          # via3 on every grid node: redundant cuts, lowest R
+        # stitch m3 || m4 with via3 only at both ends of the run and every STITCH um in between
+        # (>= 2 cuts per run for redundancy; not on every node, which wasted area)
+        ks = sorted(set([0, len(run) - 1] + list(range(STITCH, len(run) - 1, STITCH))))
+        for k in ks:
             via3(gx(run[k][1]), gx(run[k][2]))
     if net in stripe_nodes:          # stripe access: the stripe itself is the trunk
         pass

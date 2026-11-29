@@ -18,8 +18,6 @@ Scaled tech values by 2 / 1 to match internal grid scaling
 Loading sky130A Device Generator Menu ...
 Loading "/foss/designs/ttsky26d_analog_compute/layout/top/lvs/ext.tcl" from command line.
 Cell tt_um_ttsky26d_analog_compute read from current working directory
-tt_um_ttsky26d_analog_compute: 10000 rects
-tt_um_ttsky26d_analog_compute: 20000 rects
 Cell corecap read from path ../layout/blocks/corecap/out
 Cell Rail_to_Rail_IP_OP_OTA_with_Intrenal_Bias read from path ../xschem/ip/rail_to_rail_ota/layout/mag
 Cell passives read from path ../layout/blocks/passives/out
