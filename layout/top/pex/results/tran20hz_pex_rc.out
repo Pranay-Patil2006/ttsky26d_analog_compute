@@ -1,0 +1,8 @@
+('pex_rc', 'tt', 27, 'sine') {'err_max_mV': 3.2098, 'vout_min': 0.6001, 'vout_max': 1.4783, 'hf_fraction': 0.0}
+('pex_rc', 'ss', 27, 'sine') {'err_max_mV': 3.1446, 'vout_min': 0.6119, 'vout_max': 1.4726, 'hf_fraction': 0.0}
+('pex_rc', 'ff', 27, 'sine') {'err_max_mV': 3.2703, 'vout_min': 0.5889, 'vout_max': 1.4844, 'hf_fraction': 0.0}
+('pex_rc', 'sf', 27, 'sine') {'err_max_mV': 3.2078, 'vout_min': 0.574, 'vout_max': 1.4587, 'hf_fraction': 0.0}
+('pex_rc', 'fs', 27, 'sine') {'err_max_mV': 3.2142, 'vout_min': 0.6263, 'vout_max': 1.4969, 'hf_fraction': 0.0}
+('pex_rc', 'ss', -40, 'sine') {'err_max_mV': 2.2835, 'vout_min': 0.6433, 'vout_max': 1.422, 'hf_fraction': 0.0}
+('pex_rc', 'ff', 125, 'sine') {'err_max_mV': 3.95, 'vout_min': 0.5777, 'vout_max': 1.5321, 'hf_fraction': 0.0}
+('pex_rc', 'tt', 27, 'small') {'err_max_mV': 1.5432, 'vout_min': 0.98, 'vout_max': 1.0094, 'hf_fraction': 0.0, 'gain_20Hz': 1.4697, 'gain_static': 1.4712}

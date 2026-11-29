@@ -1,0 +1,36 @@
+net              layer where                 I_max uA  min w um  limit uA @125C  margin
+VDPWR            met3  top-level route          143.4      0.38             738    5.1x
+VDPWR            met3  inside blocks             49.0      0.36             699   14.3x
+VDPWR            met4  top-level route          143.4      0.38             738    5.1x
+VDPWR            met1  inside blocks             49.0      0.25             202    4.1x
+VDPWR            met2  inside blocks             49.0      0.29             234    4.8x
+VGND             met3  top-level route          210.4      0.38             738    3.5x
+VGND             met3  inside blocks             35.6      0.36             699   19.6x
+VGND             met4  top-level route          210.4      0.38             738    3.5x
+VGND             met1  inside blocks             35.6      0.25             202    5.7x
+VGND             met2  inside blocks             35.6      0.29             234    6.6x
+ua[0]            met3  top-level route           22.8      0.38             738   32.4x
+ua[0]            met3  inside blocks             10.6      0.36             699   65.8x
+ua[0]            met4  top-level route           22.8      0.38             738   32.4x
+ua[0]            met1  inside blocks             10.6      0.25             202   19.0x
+ua[0]            met2  inside blocks             10.6      0.29             234   22.0x
+ua[1]            met3  top-level route           51.4      0.38             738   14.4x
+ua[1]            met4  top-level route           51.4      0.38             738   14.4x
+ua[1]            met1  inside blocks             51.4      0.25             202    3.9x
+ua[1]            met2  inside blocks             51.4      0.29             234    4.5x
+ua[4]            met3  top-level route            7.1      0.38             738  103.6x
+ua[4]            met4  top-level route            7.1      0.38             738  103.6x
+ua[4]            met1  inside blocks              7.1      0.25             202   28.4x
+ua[4]            met2  inside blocks              7.1      0.29             234   32.8x
+any signal net   met1  minimum rule width        49.0      0.14             112    2.3x
+any signal net   met2  minimum rule width        49.0      0.14             112    2.3x
+any signal net   met3  minimum rule width        49.0      0.30             583   11.9x
+any signal net   met4  minimum rule width        49.0      0.30             583   11.9x
+
+single via cut, worst current through one cut (largest device / block draw):
+  mcon  worst   51.4 uA  limit   103 uA @125C  margin  2.0x  (most connections have 2+ cuts)
+  via   worst   51.4 uA  limit    83 uA @125C  margin  1.6x  (most connections have 2+ cuts)
+  via2  worst   51.4 uA  limit   137 uA @125C  margin  2.7x  (most connections have 2+ cuts)
+  via3  worst   51.4 uA  limit   137 uA @125C  margin  2.7x  (most connections have 2+ cuts)
+
+RESULT: PASS  (smallest margin 1.61x at 125 C; x3.5 more at 90 C)

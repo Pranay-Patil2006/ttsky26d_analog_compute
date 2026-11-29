@@ -1,0 +1,34 @@
+{
+ "pins_uA": {
+  "vdp": 143.399,
+  "va": 22.7695,
+  "vc": 51.3701,
+  "vg": 7.123587000000001
+ },
+ "max_device_uA": 48.981860000000005,
+ "max_signal_net": [
+  "x_core.net6",
+  42.590270000000004
+ ],
+ "block_uA": {
+  "x_idac_b|ua[0]": 10.63666,
+  "x_idac_b|VGND": 0.0,
+  "x_idac_a|ua[0]": 10.63664,
+  "x_idac_a|VGND": 0.0,
+  "x_ota_vi|VDPWR": 35.60587,
+  "x_ota_vi|VGND": 35.6047,
+  "x_idac_c|ua[0]": 1.49618,
+  "x_idac_c|VGND": 0.0,
+  "x_tib|VGND": 8.08602,
+  "x_core|ua[1]": 51.37013,
+  "x_core|VGND": 0.0,
+  "x_core|ua[4]": 7.12359,
+  "x_aux|VDPWR": 30.55714,
+  "x_aux|VGND": 15.117099999999999,
+  "x_ota_iv|VDPWR": 28.25335,
+  "x_ota_iv|VGND": 28.252200000000002,
+  "x_pas|VGND": 13.9302,
+  "x_pas|VDPWR": 48.98189,
+  "x_ccap|VDPWR": 0.0003187913
+ }
+}

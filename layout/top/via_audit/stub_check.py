@@ -19,9 +19,15 @@ pins4 = R(71, 16)
 # cuts touching each layer
 cuts = {"met1": mcon + v1, "met2": v1 + v2, "met3": v2 + v3 + capm, "met4": v3 + v4 + pins4}
 layers = {"met1": m1, "met2": m2, "met3": m3, "met4": m4}
+# the team-name artwork (met4 block letters, intentionally unconnected) is excluded and counted apart
+TEXT = db.Region(db.Box(204500, 207500, 264000, 223500))
+art = m4.merged().inside(TEXT)
+print(f"met4 artwork inside the name box: {art.count()} letter pieces (not connected, by design)")
 bad = 0
 for name, reg in layers.items():
     m = reg.merged()
+    if name == "met4":
+        m = m - art
     c = cuts[name]
     floating = m.not_interacting(c)
     # dangling ends: end edges of thin wires (width <= 1 um, length >= 3x width) far from any cut

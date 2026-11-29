@@ -146,7 +146,32 @@ to widen the channel above the TIA OTA, and the code-bit lines split their run b
   last via on any layer (was up to the full block height, ~137 µm in the core).
 * Magic DRC 0, KLayout DRC 0, TT precheck pass, antenna 0, netgen LVS (.mag and GDS) and KLayout LVS match.
 
-## 9. Not done
+## 9. 20 Hz transient, wide supplies, per-net EM, team names
+
+**20 Hz transient** (`layout/top/pex/tran20hz.py`; schematic and the re-extracted PEX-RC; 5 corners at 27 °C,
+ss/−40 °C, ff/125 °C; 10 pF load). Large signal Vin = 0.4 ± 0.3 V (full 0.1–0.7 V range), small signal 0.4 ± 10 mV:
+* no oscillation: Vout spectral content above 1 kHz is 0 in every case;
+* rising vs falling half-cycle (hysteresis) ≤ 0.27 mV post-layout;
+* small-signal gain at 20 Hz 1.470 vs static slope 1.471 (PEX-RC, tt);
+* the output follows the static transfer curve: fitted k0/k1/k2 of the 20 Hz output (tt, PEX-RC 0.488 / 1.069 /
+  0.495) match the DC values; swing 0.60–1.48 V at tt, 0.58–1.53 V at ff/125 °C, 0.64–1.42 V at ss/−40 °C.
+
+**Supply routing widened**: top-level supply nets (VDPWR, VGND, ua[0], ua[1], ua[4]) are drawn 0.8 µm wide wherever
+both neighbouring grid tracks are free (1536 of 2464 segments), and the analog supply pin drops are 0.8 µm.
+
+**Electromigration, per net** (`layout/top/em/em_check.py`, report `em_report.txt`): worst case ff/125 °C/1.98 V,
+currents from the extracted netlist, widths from KLayout net extraction of the GDS. Smallest margin 1.6× at 125 °C
+(single via1 cut at the largest block draw, 51 µA); top-level VGND route 3.5×, VDPWR 5.1×. **PASS.**
+
+**Power distribution** document: `docs/power/power_distribution.pdf` (per-block supply, return and current).
+
+**Team names** "MADHAV LPCAS" / "PRANAY ADITYA" in met4 block capitals (0.75 µm pixels, no corner-only contacts)
+in the largest empty rectangle of the die (x 204.5–264, y 207.5–223.5 µm), which is a routing blockage.
+
+All checks after these changes: magic DRC 0, KLayout DRC 0, TT precheck pass, antenna 0, netgen LVS (.mag, GDS)
+and KLayout LVS match; no floating metal and no stray wires outside the name box.
+
+## 10. Not done
 
 * PEX was **not** re-extracted after the via additions and output ties (they only lower via resistance and
   add VGND metal; the power-up/temperature PEX runs use the extraction of 2026-11-28).

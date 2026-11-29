@@ -199,6 +199,16 @@ for net, x in DIG_X.items():
 for _n, x in TIE_LOW.items():
     pins["VGND"].append(("dig", x, 225.0, "pin"))
     m4_block.append(("VGND", (x - 0.15, 224.76, x + 0.15, 225.76)))
+# Team names in met4 block capitals, in the largest empty rectangle of the die (found on the routed GDS);
+# the rectangle is a routing blockage on met3 and met4.
+import blockfont
+TEXT_RECT = (204.5, 207.5, 264.0, 223.5)
+TEXT_LINES = ["MADHAV LPCAS", "PRANAY ADITYA"]
+TEXT_PX = 0.75
+_tw, _th = blockfont.size(TEXT_LINES, TEXT_PX)
+TEXT_BOXES = blockfont.text_boxes(TEXT_LINES, round((TEXT_RECT[0] + TEXT_RECT[2] - _tw) / 2 / 0.05) * 0.05,
+                                  round((TEXT_RECT[1] + TEXT_RECT[3] + _th) / 2 / 0.05) * 0.05, TEXT_PX)
+m4_block.append(("_TEXT", TEXT_RECT))
 for net, x in STRIPES:
     m4_block.append((net, (x, 5.0, x + 2.0, 220.76)))
     pins.setdefault(net, []).append(("stripe", x + 1.0, 112.0, "stripe"))
@@ -232,6 +242,9 @@ for inst, (x1, y1, x2, y2) in inst_box.items():
         for i in range(gi(a - 0.75), gi(c + 0.75) + 1):
             for j in range(gi(b - 0.75), gi(d + 0.75) + 1):
                 blocked3.add((i, j))
+for i in range(gi(TEXT_RECT[0] - 0.75), gi(TEXT_RECT[2] + 0.75) + 1):
+    for j in range(gi(TEXT_RECT[1] - 0.75), gi(TEXT_RECT[3] + 0.75) + 1):
+        blocked3.add((i, j))
 for i in range(NX + 1):            # keep everything off the die edge
     for j in (0, 1, NY - 1, NY):
         blocked3.add((i, j))
@@ -516,9 +529,45 @@ def via3(x, y, m3hx=0.25):
     # m3 pad 0.25 um2 (met3.6); on a block bus the pad is exactly the bus width (no overhang notches)
     box("metal3", x - m3hx, y - 0.25, x + m3hx, y + 0.25); box("metal4", x - 0.19, y - 0.19, x + 0.19, y + 0.19)
     box("via3", x - 0.16, y - 0.16, x + 0.16, y + 0.16)
-def wire(layer, a, b):
-    h = WIRE / 2
-    box(layer, min(a[0], b[0]) - h, min(a[1], b[1]) - h, max(a[0], b[0]) + h, max(a[1], b[1]) + h)
+def wire(layer, a, b, w=WIRE):
+    # a wide wire is widened across its direction only; along it, it ends WIRE/2 past the node like a
+    # normal wire (a wide end would reach diagonally towards the neighbouring nodes)
+    hp, ha = w / 2, WIRE / 2
+    hx, hy = (ha, hp) if a[1] == b[1] and a[0] != b[0] else ((hp, ha) if a[0] == b[0] and a[1] != b[1] else (hp, hp))
+    box(layer, min(a[0], b[0]) - hx, min(a[1], b[1]) - hy, max(a[0], b[0]) + hx, max(a[1], b[1]) + hy)
+
+# Supply nets are drawn 2x wide (0.8 um) wherever the grid tracks on both sides of a segment are free of
+# other nets: on the 1 um grid a 0.8 um wire still leaves 0.4 um to a 0.4 um neighbour (met3/met4 space 0.3).
+SUPPLY = ("VGND", "VDPWR", "ua[0]", "ua[1]", "ua[4]")
+WIDE = 0.8
+_shadow_owner = {}
+for _n, _runs in shadow.items():
+    for _r in _runs:
+        for _q in _r:
+            _shadow_owner[(_q[1], _q[2])] = _n
+def side_free(L, i, j, net):
+    if occ.get((L, i, j), set()) - {net}:
+        return False
+    if RES.get((L, i, j), net) != net:
+        return False
+    if L == 3 and ((i, j) in blocked3 or _shadow_owner.get((i, j), net) != net):
+        return False
+    if L == 4 and (m4_owner.get((i, j), set()) - {net}):
+        return False
+    return True
+def wide_ok(L, a, b, net):
+    if a[1] == b[1]:   # vertical run: sides are i +- 1
+        return all(side_free(L, a[1] + d, j, net) for j in range(min(a[2], b[2]), max(a[2], b[2]) + 1) for d in (-1, 1))
+    return all(side_free(L, i, a[2] + d, net) for i in range(min(a[1], b[1]), max(a[1], b[1]) + 1) for d in (-1, 1))
+WIDE_STATS = [0, 0]
+def seg_width(L, a, b, net):
+    if net not in SUPPLY:
+        return WIRE
+    WIDE_STATS[1] += 1
+    if wide_ok(L, a, b, net):
+        WIDE_STATS[0] += 1
+        return WIDE
+    return WIRE
 
 for net, paths in routes.items():
     for path in paths:
@@ -526,11 +575,12 @@ for net, paths in routes.items():
             if a[0] != b[0]:
                 via3(gx(a[1]), gx(a[2]))
             else:
-                wire("metal4" if a[0] == 4 else "metal3", (gx(a[1]), gx(a[2])), (gx(b[1]), gx(b[2])))
+                wire("metal4" if a[0] == 4 else "metal3", (gx(a[1]), gx(a[2])), (gx(b[1]), gx(b[2])),
+                     seg_width(a[0], a, b, net))
 for net, runs in shadow.items():
     for run in runs:
         for a, b in zip(run, run[1:]):
-            wire("metal3", (gx(a[1]), gx(a[2])), (gx(b[1]), gx(b[2])))
+            wire("metal3", (gx(a[1]), gx(a[2])), (gx(b[1]), gx(b[2])), seg_width(3, (3,) + tuple(a[1:]), (3,) + tuple(b[1:]), net))
         # stitch m3 || m4 with via3 only at both ends of the run and every STITCH um in between
         # (>= 2 cuts per run for redundancy; not on every node, which wasted area)
         ks = sorted(set([0, len(run) - 1] + list(range(STITCH, len(run) - 1, STITCH))))
@@ -553,11 +603,14 @@ def jog(nx, ny, x, y):
 
 for (a, b, c, d) in BUS_EXT:
     box("metal3", a, b, c, d)
+for (a, b, c, d) in TEXT_BOXES:
+    box("metal4", a, b, c, d)
 for net, geo, node in finish:
     kind, x, y = geo
     nx, ny = gx(node[1]), gx(node[2])
     if kind == "uajog":
-        wire("metal4", (nx, ny), (nx, 4.0)); wire("metal4", (nx, 4.0), (x, 4.0)); wire("metal4", (x, 4.0), (x, y))
+        wj = WIDE if net in SUPPLY else WIRE      # pin columns are reserved, so supply pin drops can be wide
+        wire("metal4", (nx, ny), (nx, 4.0), wj); wire("metal4", (nx, 4.0), (x, 4.0), wj); wire("metal4", (x, 4.0), (x, y), wj)
     elif kind == "m4jog":
         jog(nx, ny, x, y)
     elif kind == "m4jog_top":
@@ -663,3 +716,4 @@ for _net, _paths in routes.items():
     _term = set(map(tuple, acc_nodes.get(_net, []))) | set(map(tuple, stripe_nodes.get(_net, [])))
     _stubs += sum(1 for _n, _s in _adj.items() if len(_s) == 1 and tuple(_n) not in _term)
 print("dangling route ends:", _stubs)
+print("supply segments drawn wide (0.8 um):", WIDE_STATS[0], "of", WIDE_STATS[1])
