@@ -2,6 +2,15 @@
 
 # Analog polynomial compute core — `tt_um_ttsky26d_analog_compute`
 
+| Name | Institution | Email |
+| :--- | :--- | :--- |
+| [**Pranay Arvind Patil**](https://www.linkedin.com/in/pranay-arvind-patil/) | IIT Gandhinagar | [pranay.patil@iitgn.ac.in](mailto:pranay.patil@iitgn.ac.in) |
+| **Aditya Baderia** | IIT Gandhinagar | [aditya.baderia@iitgn](mailto:aditya.baderia@iitgn) |
+| [**Nithin P**](https://www.linkedin.com/in/nithin-purushothama-70664727b/) | IIT Gandhinagar | [nithinpurushothama@gmail.com](mailto:nithinpurushothama@gmail.com) |
+| [**Prof. Madhav Pathak**](https://iitgn.ac.in/faculty/ee/fac-madhav) | IIT Gandhinagar | [madhav.pathak@iitgn.ac.in](mailto:madhav.pathak@iitgn.ac.in) |
+
+---
+
 A continuous-time analog circuit that evaluates a programmable quadratic
 
 $$V_{out} \approx k_0 + k_1 V_{in} + k_2 V_{in}^2$$
