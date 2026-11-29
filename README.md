@@ -1,3 +1,12 @@
+| Name | Institution | Email |
+| :--- | :--- | :--- |
+| [**Pranay Arvind Patil**](https://www.linkedin.com/in/pranay-arvind-patil/) | IIT Gandhinagar | [pranay.patil@iitgn.ac.in](mailto:pranay.patil@iitgn.ac.in) |
+| **Aditya Baderia** | IIT Gandhinagar | [aditya.baderia@iitgn](mailto:aditya.baderia@iitgn) |
+| [**Nithin P**](https://www.linkedin.com/in/nithin-purushothama-70664727b/) | IIT Gandhinagar | [nithinpurushothama@gmail.com](mailto:nithinpurushothama@gmail.com) |
+| [**Prof. Madhav Pathak**](https://iitgn.ac.in/faculty/ee/fac-madhav) | IIT Gandhinagar | [madhav.pathak@iitgn.ac.in](mailto:madhav.pathak@iitgn.ac.in) |
+
+---
+
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg)
 
 # Analog polynomial compute core — `tt_um_ttsky26d_analog_compute`
