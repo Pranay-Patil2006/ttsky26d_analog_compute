@@ -1,39 +1,39 @@
-MN_TAIL_BIAS     len=  369.0 m3=36 m4=333 vias=5 R~51.8ohm
-VDPWR            len=  328.0 m3=59 m4=269 vias=12 R~72.8ohm
-VGND             len=  702.0 m3=16 m4=686 vias=8 R~92.6ohm
-Vbranch1         len=  161.0 m3=9 m4=152 vias=2 R~18.8ohm
-Vbranch2         len=   80.0 m3=9 m4=71 vias=2 R~13.2ohm
-Vbranch3         len=  242.0 m3=9 m4=233 vias=2 R~24.5ohm
-iv_cz            len=  115.0 m3=26 m4=89 vias=6 R~30.6ohm
-iv_net1          len=  199.0 m3=15 m4=184 vias=4 R~35.3ohm
-iv_vo            len=  311.0 m3=20 m4=291 vias=8 R~55.6ohm
-ua[0]            len=  313.0 m3=19 m4=294 vias=6 R~42.1ohm
-ua[1]            len=   92.0 m3=4 m4=88 vias=2 R~17.6ohm
-ua[2]            len=  556.0 m3=77 m4=479 vias=16 R~107.2ohm
-ua[3]            len=  110.0 m4=110 vias=0 R~8.3ohm
-ua[4]            len=   99.0 m4=99 vias=0 R~7.8ohm
-ua[5]            len=   95.0 m4=95 vias=0 R~6.1ohm
-ui_in[0]         len=  126.0 m3=113 m4=13 vias=2 R~21.6ohm
-ui_in[1]         len=  112.0 m3=88 m4=24 vias=4 R~26.8ohm
-ui_in[2]         len=  117.0 m3=94 m4=23 vias=4 R~27.3ohm
-ui_in[3]         len=  132.0 m3=112 m4=20 vias=4 R~29.1ohm
-ui_in[4]         len=   41.0 m3=34 m4=7 vias=2 R~11.6ohm
-ui_in[5]         len=   45.0 m3=35 m4=10 vias=4 R~18.9ohm
-ui_in[6]         len=   47.0 m3=36 m4=11 vias=4 R~19.1ohm
-ui_in[7]         len=   51.0 m3=42 m4=9 vias=2 R~12.8ohm
-uio_in[0]        len=   60.0 m3=57 m4=3 vias=2 R~13.8ohm
-uio_in[1]        len=   34.0 m3=27 m4=7 vias=2 R~10.8ohm
-uio_in[2]        len=   30.0 m3=24 m4=6 vias=2 R~10.3ohm
-uio_in[3]        len=   25.0 m3=20 m4=5 vias=2 R~9.7ohm
-vi_net1          len=  296.0 m3=13 m4=283 vias=4 R~44.2ohm
-vi_net2          len=  211.0 m3=31 m4=180 vias=2 R~29.1ohm
-vi_vmir          len=  161.0 m3=22 m4=139 vias=4 R~27.1ohm
-x1_const_curr    len=   79.0 m3=6 m4=73 vias=2 R~13.0ohm
-x1_i_v_out       len=  284.0 m3=50 m4=234 vias=9 R~56.2ohm
-x1_ix_lin        len=  329.0 m3=22 m4=307 vias=6 R~49.4ohm
-x1_ix_sq         len=  351.0 m3=23 m4=328 vias=6 R~52.4ohm
-x1_iy_lin        len=  232.0 m3=11 m4=221 vias=4 R~31.7ohm
-x1_iy_sq         len=  240.0 m3=9 m4=231 vias=2 R~24.8ohm
-x1_iz_lin        len=  329.0 m3=11 m4=318 vias=4 R~42.2ohm
-x1_iz_sq         len=  359.0 m3=45 m4=314 vias=6 R~51.0ohm
-TOTAL m3=1224 m4=6239 all=7463um
+MN_TAIL_BIAS     len=  306.0 m3=9 m4=297 vias=2 R~41.9ohm
+VDPWR            len=  305.0 m3=34 m4=271 vias=8 R~57.3ohm
+VGND             len=  701.0 m3=41 m4=660 vias=6 R~92.3ohm
+Vbranch1         len=  149.0 m3=11 m4=138 vias=4 R~26.4ohm
+Vbranch2         len=   75.0 m3=9 m4=66 vias=2 R~12.6ohm
+Vbranch3         len=  221.0 m3=9 m4=212 vias=2 R~25.9ohm
+iv_cz            len=  111.0 m3=49 m4=62 vias=4 R~24.4ohm
+iv_net1          len=  215.0 m3=12 m4=203 vias=4 R~37.6ohm
+iv_vo            len=  325.0 m3=27 m4=298 vias=5 R~48.8ohm
+ua[0]            len=  288.0 m3=21 m4=267 vias=6 R~43.3ohm
+ua[1]            len=  134.0 m3=3 m4=131 vias=2 R~20.2ohm
+ua[2]            len=  609.0 m3=78 m4=531 vias=10 R~97.8ohm
+ua[3]            len=  110.0 m4=110 vias=0 R~9.7ohm
+ua[4]            len=  140.0 m3=2 m4=138 vias=2 R~18.1ohm
+ua[5]            len=  157.0 m4=157 vias=0 R~12.5ohm
+ui_in[0]         len=   34.0 m3=32 m4=2 vias=2 R~10.8ohm
+ui_in[1]         len=   39.0 m3=31 m4=8 vias=2 R~11.4ohm
+ui_in[2]         len=   57.0 m3=50 m4=7 vias=2 R~13.5ohm
+ui_in[3]         len=   59.0 m3=57 m4=2 vias=2 R~13.7ohm
+ui_in[4]         len=   68.0 m3=61 m4=7 vias=4 R~21.6ohm
+ui_in[5]         len=   61.0 m3=56 m4=5 vias=4 R~20.8ohm
+ui_in[6]         len=   45.0 m3=41 m4=4 vias=2 R~12.1ohm
+ui_in[7]         len=   29.0 m3=18 m4=11 vias=2 R~10.2ohm
+uio_in[0]        len=  219.0 m3=216 m4=3 vias=2 R~32.5ohm
+uio_in[1]        len=  120.0 m3=115 m4=5 vias=2 R~20.9ohm
+uio_in[2]        len=  112.0 m3=92 m4=20 vias=6 R~33.6ohm
+uio_in[3]        len=  100.0 m3=94 m4=6 vias=4 R~25.3ohm
+vi_net1          len=  295.0 m3=23 m4=272 vias=6 R~50.7ohm
+vi_net2          len=  208.0 m3=21 m4=187 vias=2 R~29.8ohm
+vi_vmir          len=  154.0 m3=16 m4=138 vias=4 R~27.9ohm
+x1_const_curr    len=  128.0 m3=2 m4=126 vias=2 R~16.1ohm
+x1_i_v_out       len=  298.0 m3=72 m4=226 vias=6 R~53.8ohm
+x1_ix_lin        len=  556.0 m3=35 m4=521 vias=8 R~77.2ohm
+x1_ix_sq         len=  371.0 m3=79 m4=292 vias=6 R~53.7ohm
+x1_iy_lin        len=  148.0 m3=9 m4=139 vias=2 R~18.9ohm
+x1_iy_sq         len=  226.0 m3=11 m4=215 vias=4 R~32.3ohm
+x1_iz_lin        len=  272.0 m3=19 m4=253 vias=4 R~38.4ohm
+x1_iz_sq         len=  366.0 m3=11 m4=355 vias=4 R~47.0ohm
+TOTAL m3=1466 m4=6345 all=7811um

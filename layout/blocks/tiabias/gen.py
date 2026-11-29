@@ -12,6 +12,6 @@ um = 1000
 b = Block("tiabias")
 b.mband("n", [dict(islands=[(["XM28"] * 20, "VGND")], t={"XM28": ("VGND", "iv_vo")}, g="MN_TAIL_BIAS",
                    W=10 * um, L=1 * um)], "VGND")
-b.finish(["iv_vo", "MN_TAIL_BIAS", "VGND"], widths={"VGND": 1000})
+b.finish(["iv_vo", "MN_TAIL_BIAS", "VGND"], widths={"VGND": 1000}, bus_x="auto")
 log = build(b.lay, os.path.join(HERE, "out"), extract=True)
 print("\n".join(l for l in log.splitlines() if "DRC_TOTAL" in l or "rror" in l))

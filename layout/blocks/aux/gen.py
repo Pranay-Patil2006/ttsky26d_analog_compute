@@ -59,6 +59,6 @@ b.mband("p", [isl(["VM1", "CM1", "VM1", "CM1", "VM1"], {"VM1": ("VDPWR", "vi_vmi
 
 PORTS = ["VDPWR", "VGND", "MN_TAIL_BIAS", "Vbranch1", "Vbranch2", "Vbranch3", "x1_iy_lin", "x1_ix_lin",
          "x1_iy_sq", "x1_ix_sq", "x1_iz_sq", "x1_iz_lin", "v_mir_out", "vi_vmir", "vi_net1", "vi_net2"]
-b.finish(PORTS, labels=["b1", "b2", "b3", "b4", "c_net1"], widths={"VDPWR": 1000, "VGND": 1000})
+b.finish(PORTS, labels=["b1", "b2", "b3", "b4", "c_net1"], widths={"VDPWR": 1000, "VGND": 1000}, bus_x="auto")
 log = build(b.lay, os.path.join(HERE, "out"), extract=True)
 print("\n".join(l for l in log.splitlines() if "DRC_TOTAL" in l or "rror" in l))

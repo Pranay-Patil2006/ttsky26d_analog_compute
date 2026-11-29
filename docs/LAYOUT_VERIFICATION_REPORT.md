@@ -22,7 +22,8 @@ run for this report are marked **not verified**.
 | PEX (magic, flat, C-only and R+C) | extracted; finger count equals schematic (956) | T3 |
 | Post-layout vs schematic, tt, Vin 0.1–0.7 V | max |ΔVout| over the sweep 3.9 mV (ideal pins); 500 Ω pins shift Vout@0.7 by −11.4 mV (PEX-RC) vs −7.6 mV (schematic) | T4 |
 | Process corners tt/ss/ff/sf/fs, post-layout | max |ΔVout| over the sweep ≤ 4.1 mV vs schematic in every corner | T6 |
-| Monte Carlo, temperature / supply PVT | **not re-run** for this layout (see §7) | — |
+| Temperature / supply PVT, power-up, EM, redundant vias, KLayout DRC/LVS | done 2026-11-29 | `docs/VERIFICATION_2026-11-29.md` |
+| Monte Carlo | **not re-run** for this layout (see §7) | — |
 | **Stability** (TIA loop + core input loops) | **FIXED 2026-11-28** — two independent oscillators found and compensated (`layout/top/stab/README.md`). AC loop gain of the TIA: PM ≥ 69°, GM ≥ 13.8 dB over 5 corners, −40/27/85 °C, Vin 0.1–0.7 V, 0–100 pF, codes. 5 ns transients with a 10 mV Vin step: schematic 0.00 mV p-p before the step, ≤ 0.27 mV slow-settling residue after; PEX-RC ≤ 0.3 mV after the step (was 0.6 V p-p). | `layout/top/stab/final/summary_*.txt` |
 
 ---
@@ -317,24 +318,24 @@ listed by `gh run list`; one earlier run failed only because the precheck job co
 
 ---
 
-## 7. Open items and limitations (critical review)
+## 7. Open items and limitations (critical review) — updated 2026-11-29
 
-0. **BLOCKING: I→V (TIA) loop oscillates** (§4.3). No verified fix yet: C_f across R_f does not cure it, a 20 kΩ
-   nulling resistor in series with the Miller MIM makes it decay but not settle within 20 µs. Needs an AC loop-gain /
-   phase-margin analysis, a compensation change in the schematic, a `passives` layout update and full re-verification.
-1. **Monte Carlo not re-run** after the power re-partition, the core re-layout (unit-cell array, dummies) or with
-   layout parasitics. The old MC files are inconsistent (20/51/55 runs) and predate the changes.
-2. **Temperature and supply PVT not re-run** (only process corners at 27 °C, 1.8 V were simulated here).
-3. **Start-up / DC uniqueness**: ngspice finds an unphysical DC solution for some decks unless seeded. A power-up
-   transient of the current layout should be run before tape-out.
-4. **Output range**: Vout saturates at ≈ 1.61–1.64 V; strong code_b / code_c settings reach it inside the
-   0.1–0.7 V input range (T7).
-5. **Unused digital outputs** are left unconnected in the layout (TT recommends tying them low).
-6. **Supply straps** at the top level are 0.4 µm met4; EM margin not verified against foundry tables.
-7. **Cross-block matching** (V→I mirror diode in `aux` vs core inputs) is not gradient-cancelled.
-8. **IDAC area**: layout/gate-area ratio ≈ 3.9; compaction possible if area is needed.
-9. No loop-gain / phase-margin (AC) analysis has been run for either OTA loop; stability was assessed only by
-   time-domain tests (§4.3). The V→I loop showed no oscillation of its own in those tests, but its margin is unknown.
+Items closed since the first version of this report (details in `docs/VERIFICATION_2026-11-29.md`):
+* ~~TIA loop oscillates~~ — **fixed 2026-11-28** (`layout/top/stab/README.md`).
+* ~~No loop-gain / phase-margin analysis~~ — done: PM ≥ 69°, GM ≥ 13.8 dB.
+* ~~Temperature / supply PVT not re-run~~ — done: −40…125 °C, 1.62/1.98 V, 5 corners, schematic + PEX-RC.
+* ~~Start-up / power-up not verified~~ — done: 20 power-up cases from 0 V reach the correct operating point.
+* ~~Unused digital outputs unconnected~~ — tied to VGND.
+* ~~Supply-strap EM margin not verified~~ — done against the sky130 tech-LEF limits, derated to 125 °C.
+* DRC/LVS now also signed off with the PDK KLayout decks (DRC 0, LVS match).
+
+Still open:
+1. **Monte Carlo not re-run** for the current layout.
+2. **Strong temperature dependence of k1/k2** (+50 % / −40 % over −40…125 °C) — characterise/calibrate.
+3. **Output range**: Vout saturates at ≈ 1.61–1.64 V; at 1.62 V supply the output compresses earlier.
+4. **Cross-block matching** (V→I mirror diode in `aux` vs core inputs) is not gradient-cancelled.
+5. **IDAC area**: layout/gate-area ratio ≈ 3.9; compaction possible if area is needed.
+6. PEX not re-extracted after the redundant-via pass (via resistance only decreases).
 
 ---
 

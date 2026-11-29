@@ -19,7 +19,6 @@ Loading sky130A Device Generator Menu ...
 Loading "ant.tcl" from command line.
 Cell tt_um_ttsky26d_analog_compute read from path ../../../mag
 tt_um_ttsky26d_analog_compute: 10000 rects
-tt_um_ttsky26d_analog_compute: 20000 rects
 Cell corecap read from path ../../../mag/../layout/blocks/corecap/out
 Cell Rail_to_Rail_IP_OP_OTA_with_Intrenal_Bias read from path ../../../mag/../xschem/ip/rail_to_rail_ota/layout/mag
 Cell passives read from path ../../../mag/../layout/blocks/passives/out

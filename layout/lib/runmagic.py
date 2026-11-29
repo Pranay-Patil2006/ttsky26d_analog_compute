@@ -40,6 +40,41 @@ proc drc_dump {fname} {
 
 
 def build(lay, cwd, extract=True, gds=True, drc=True, extra=""):
+    """Paint + DRC + GDS + extract.  Unless VIADOUBLE=0, single-cut vias are doubled first
+    (lib/viadouble.py); any addition that magic DRC flags is dropped and the cell rebuilt."""
+    if os.environ.get("VIADOUBLE", "1") == "0" or not drc:
+        return _build(lay, cwd, extract, gds, drc, extra)
+    import copy, re
+    import viadouble
+    base = copy.deepcopy(dict(lay.shapes))
+    reject = set()
+    for it in range(6):
+        lay.shapes.clear(); lay.shapes.update(copy.deepcopy(base))
+        import klayout.db as kdb
+        bx = kdb.Box(*lay.bbox()).enlarged(-600, -600)
+        av = kdb.Region()
+        for (_n, _l, x1, y1, x2, y2, port) in lay.labels:
+            if port is not None:
+                av.insert(kdb.Box(x1, y1, x2, y2).enlarged(1500, 1500))
+        st = viadouble.double(lay.shapes, reject, keepout=bx, avoid=av)
+        added = lay.shapes.pop("_added")
+        out = _build(lay, cwd, extract, gds, drc, extra)
+        errs = []
+        for l in open(os.path.join(cwd, lay.name + ".drc")):
+            why, xy = l.split("|", 1)
+            errs.append((why, tuple(float(t) * 1000 for t in xy.split())))
+        bad = viadouble.blame(errs, added)
+        msg = " ".join(f"{k} {v[1]}/{v[0]}" for k, v in st.items())
+        print(f"[viadouble] {lay.name} pass {it}: doubled {msg}; DRC {len(errs)}; dropping {len(bad)}")
+        with open(os.path.join(cwd, "viadouble.log"), "a" if it else "w") as f:
+            f.write(f"pass {it}: single->doubled {msg}; DRC {len(errs)}; dropped {len(bad)}\n")
+        if not bad:
+            return out
+        reject |= bad
+    return out
+
+
+def _build(lay, cwd, extract=True, gds=True, drc=True, extra=""):
     os.makedirs(cwd, exist_ok=True)
     for ext in (".mag", ".ext", ".drc", ".gds", ".lvs.spice"):
         p = os.path.join(cwd, lay.name + ext)

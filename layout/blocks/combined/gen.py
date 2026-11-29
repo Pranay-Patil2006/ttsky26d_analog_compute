@@ -21,7 +21,7 @@ from runmagic import build
 
 um = 1000
 b = Block("combined")
-BUS_X = int(os.environ.get("BUS_X", "108000"))   # centred m3 bus column (over the array, between the loop groups)
+BUS_X = os.environ.get("BUS_X", "auto"); BUS_X = BUS_X if BUS_X == "auto" else int(BUS_X)   # centred m3 bus column (over the array, between the loop groups)
 W8 = 8 * um
 
 

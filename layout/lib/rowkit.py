@@ -277,6 +277,46 @@ class Block:
                 return
         self.tracks.append([net, y, min(xs) if xs else None, max(xs) if xs else None])
 
+    def _auto_bus(self, nets, ports, widths):
+        """Per-net met3 bus placed at the median x of the net's own connections (over the devices,
+        which use li..m2 only), so each m2 track runs only from its strips to the nearest bus.
+        Slots on the BUS_P grid are shared by nets whose y spans don't overlap."""
+        pts, yr = {n: [] for n in nets}, {n: [] for n in nets}
+        for net, y, xmin, xmax in self.tracks:
+            pts[net] += [v for v in (xmin, xmax) if v is not None]
+            yr[net].append(y)
+        for net, items in self.conn.items():
+            for (_, x2, y) in items:
+                pts[net].append(x2 - 1500)        # rails: anywhere along the m1 rail
+                yr[net].append(y)
+        allys = [y for v in yr.values() for y in v]
+        ylo, yhi = min(allys), max(allys)
+        span = {n: ((ylo, yhi) if n in ports else (min(yr[n]), max(yr[n]))) for n in nets}
+        occ = {}                                  # slot index -> list of (y1, y2)
+        busx = {}
+        order = sorted(nets, key=lambda n: -(widths.get(n, M3_W) * 10 + len(pts[n])))
+        for n in order:
+            p = sorted(pts[n]) or [self.xmax // 2]
+            want = p[len(p) // 2]
+            w = widths.get(n, M3_W)
+            k = (w - M3_W + BUS_P - 1) // BUS_P + 1          # slots needed
+            y1, y2 = span[n][0] - 800, max(span[n][1], span[n][0] + 400) + 800
+            s0 = round(want / BUS_P)
+            for d in range(0, 4000):
+                for s in (s0 + d, s0 - d):
+                    if s < 1:
+                        continue
+                    if all(not any(a < y2 and y1 < b for a, b in occ.get(s + j, []))
+                           for j in range(-1, k + 1) if j in range(k) or w > M3_W):
+                        break
+                else:
+                    continue
+                break
+            for j in range(k):
+                occ.setdefault(s + j, []).append((y1, y2))
+            busx[n] = s * BUS_P + (k - 1) * BUS_P // 2
+        return busx
+
     # ------------------------------------------------------------- finish
     def finish(self, ports, labels=(), widths=None, bus_x=None):
         """ports: ordered list of port nets (symbol order). labels: extra internal net names."""
@@ -284,13 +324,16 @@ class Block:
         nets = list(dict.fromkeys([t[0] for t in self.tracks] + list(self.conn)))
         # bus column: right of the rows (default) or at bus_x over the devices (m3 only, devices use
         # li/m1/m2) so m2 tracks run both ways and are about half as long
-        xb0 = self.xmax + 1500 if bus_x is None else bus_x
         widths = widths or {}
-        busx, xc = {}, xb0
-        for n in nets:                       # wide buses for supplies / high-current nets
-            w = widths.get(n, M3_W)
-            busx[n] = xc + (w - M3_W) // 2
-            xc += BUS_P + (w - M3_W)
+        if bus_x == "auto":
+            busx = self._auto_bus(nets, ports, widths)
+        else:
+            xb0 = self.xmax + 1500 if bus_x is None else bus_x
+            busx, xc = {}, xb0
+            for n in nets:                       # wide buses for supplies / high-current nets
+                w = widths.get(n, M3_W)
+                busx[n] = xc + (w - M3_W) // 2
+                xc += BUS_P + (w - M3_W)
         ys = {n: [] for n in nets}
         for net, y, xmin, xmax in self.tracks:
             x = busx[net]
@@ -302,7 +345,7 @@ class Block:
         for net, items in self.conn.items():
             for (_, x2, y) in items:
                 x = busx[net]
-                lay.rect("metal1", x2 - 300, y - 145, x + 200, y + 145)
+                lay.rect("metal1", min(x2 - 300, x - 200), y - 145, max(x2, x + 200), y + 145)
                 lay.via1(x, y)
                 lay.via2(x, y)
                 ys[net].append(y)

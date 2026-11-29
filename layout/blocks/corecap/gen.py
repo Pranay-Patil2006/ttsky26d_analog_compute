@@ -20,7 +20,7 @@ for i, n in enumerate(NODES):
     dev = f"XC{i}"
     b.mband("p", [dict(islands=[([dev] * NF, "VDPWR")], t={dev: ("VDPWR", "VDPWR")}, g=n, W=16 * um, L=4 * um)],
             "VDPWR")
-b.finish(["VDPWR"] + NODES, widths={"VDPWR": 1000})
+b.finish(["VDPWR"] + NODES, widths={"VDPWR": 1000}, bus_x="auto")
 # one merged n-well for all (VDPWR) bands (nwell.2a), plus an n-tap above the top band (latch-up LU.3:
 # every p-diffusion within 15 um of an n-tap), tied to the VDPWR bus.
 lay = b.lay

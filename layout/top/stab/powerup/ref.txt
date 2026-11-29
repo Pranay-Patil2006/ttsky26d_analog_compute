@@ -1,0 +1,8 @@
+ref_tt                     sch   tt  27 vin 0.4 codes 1000,1000,1000 load 10p | Vout 1.2219 -> 1.2364 V | p-p before step 0.0 mV, 20-30us 0.0 mV
+ref_v0.1                   sch   tt  27 vin 0.1 codes 1000,1000,1000 load 10p | Vout 0.8416 -> 0.8525 V | p-p before step 0.0 mV, 20-30us 0.122 mV
+ref_v0.7                   sch   tt  27 vin 0.7 codes 1000,1000,1000 load 10p | Vout 1.6177 -> 1.6160 V | p-p before step 0.0 mV, 20-30us 0.0 mV
+ref_codes                  sch   tt  27 vin 0.4 codes 0110,1011,0101 load 10p | Vout 1.2529 -> 1.2780 V | p-p before step 0.0 mV, 20-30us 0.002 mV
+ref_ss                     sch   ss  27 vin 0.4 codes 1000,1000,1000 load 10p | Vout 1.2216 -> 1.2358 V | p-p before step 0.0 mV, 20-30us 0.0 mV
+ref_ff                     sch   ff  27 vin 0.4 codes 1000,1000,1000 load 10p | Vout 1.2226 -> 1.2373 V | p-p before step 0.0 mV, 20-30us 0.0 mV
+ref_sf                     sch   sf  27 vin 0.4 codes 1000,1000,1000 load 10p | Vout 1.1984 -> 1.2130 V | p-p before step 0.0 mV, 20-30us 0.0 mV
+ref_fs                     sch   fs  27 vin 0.4 codes 1000,1000,1000 load 10p | Vout 1.2452 -> 1.2595 V | p-p before step 0.0 mV, 20-30us 0.0 mV

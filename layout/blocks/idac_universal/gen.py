@@ -44,6 +44,6 @@ b.mband("p", [dict(islands=[(["X9", "X13", "X13"], "out")], t=tO, g="net6", L=14
 
 b.finish(["VDD", "b1", "b3", "b2", "b0", "Vbranch", "GND", "out"],
          labels=["net1", "net2", "net3", "net4", "net5", "net6"],
-         widths={"VDD": 1000, "GND": 1000})
+         widths={"VDD": 1000, "GND": 1000}, bus_x="auto")
 log = build(b.lay, os.path.join(HERE, "out"), extract=True)
 print("\n".join(l for l in log.splitlines() if "DRC_TOTAL" in l or "rror" in l))

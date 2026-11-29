@@ -11,7 +11,7 @@
 Wires are 0.4 um on a 1.0 um pitch, so any two different nets on adjacent grid nodes are >= 0.6 um
 apart (met3/met4 min space 0.3). Layer changes are via3 (0.32 cut-size drawn, 0.38 pads).
 """
-import os, re, heapq, itertools
+import os, re, sys, json, heapq, itertools
 import gdstk
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
@@ -39,13 +39,13 @@ PLACE = {
         vdd_comp="ua[1]", vdd="ua[1]", out="ua[4]", vt0="ua[5]", GND="VGND", iz_lin="x1_iz_lin",
         iz_sq="x1_iz_sq", iy_sq="x1_iy_sq", ix_sq="x1_ix_sq", ix_lin="x1_ix_lin", iy_lin="x1_iy_lin",
         const_curr="x1_const_curr", i_v_out="x1_i_v_out")),
-    "x_idac_c": ("idac_universal", (7.5, 158.0), dict(VDD="ua[0]", GND="VGND", Vbranch="Vbranch3",
+    "x_idac_c": ("idac_universal", (19.0, 155.0), dict(VDD="ua[0]", GND="VGND", Vbranch="Vbranch3",
         out="x1_const_curr", b0="uio_in[0]", b1="uio_in[1]", b2="uio_in[2]", b3="uio_in[3]")),
-    "x_idac_b": ("idac_universal", (89.3, 158.0), dict(VDD="ua[0]", GND="VGND", Vbranch="Vbranch1",
+    "x_idac_b": ("idac_universal", (87.5, 155.0), dict(VDD="ua[0]", GND="VGND", Vbranch="Vbranch1",
         out="x1_iy_sq", b0="ui_in[4]", b1="ui_in[5]", b2="ui_in[6]", b3="ui_in[7]")),
-    "x_idac_a": ("idac_universal", (171.1, 158.0), dict(VDD="ua[0]", GND="VGND", Vbranch="Vbranch2",
+    "x_idac_a": ("idac_universal", (156.0, 155.0), dict(VDD="ua[0]", GND="VGND", Vbranch="Vbranch2",
         out="x1_ix_lin", b0="ui_in[0]", b1="ui_in[1]", b2="ui_in[2]", b3="ui_in[3]")),
-    "x_aux": ("aux", (252.5, 158.0), {n: n for n in (
+    "x_aux": ("aux", (271.0, 155.0), {n: n for n in (
         "VDPWR VGND MN_TAIL_BIAS Vbranch1 Vbranch2 Vbranch3 x1_iy_lin x1_ix_lin x1_iy_sq x1_ix_sq "
         "x1_iz_sq x1_iz_lin vi_vmir vi_net1 vi_net2").split()}),
     "x_ota_vi": (OTA, (192.0, 3.0), dict(VDD="VDPWR", EN="VDPWR", VINN="vi_net2", VOUT="vi_net1",
@@ -62,6 +62,10 @@ PLACE = {
 UA_X = [152.26, 132.94, 113.62, 94.30, 74.98, 55.66]
 DIG_X = {f"ui_in[{i}]": 138.46 - 2.76 * i for i in range(8)}
 DIG_X.update({f"uio_in[{i}]": 116.38 - 2.76 * i for i in range(8)})
+# unused digital outputs (uo_out, uio_out, uio_oe): tied to VGND in silicon (TT: drive unused outputs low)
+TIE_LOW = {f"uo_out[{i}]": 94.30 - 2.76 * i for i in range(8)}
+TIE_LOW.update({f"uio_out[{i}]": 72.22 - 2.76 * i for i in range(8)})
+TIE_LOW.update({f"uio_oe[{i}]": 50.14 - 2.76 * i for i in range(8)})
 STRIPES = [("VDPWR", 1.0), ("VGND", 4.0), ("VDPWR", 265.0), ("VGND", 268.5)]   # x of 2-um met4 stripes
 
 
@@ -101,6 +105,11 @@ for inst, (cell, (tx, ty), pmap) in PLACE.items():
     missing = set(pmap) - seen
     if missing:
         raise SystemExit(f"{inst}: ports not found in {cell}.mag: {missing}")
+_ib = list(inst_box.items())
+for _i, (_a, _A) in enumerate(_ib):
+    for _b, _B in _ib[_i + 1:]:
+        if _A[0] < _B[2] + 1.0 and _B[0] < _A[2] + 1.0 and _A[1] < _B[3] + 1.0 and _B[1] < _A[3] + 1.0:
+            raise SystemExit(f"placement: {_a} and {_b} overlap or are closer than 1 um")
 # OTA met1/met2 pins: move each to a spot on the same pin shape where a via stack lands on
 # no other metal (the OTA uses met2/met3 internally)
 def _ota_safe_points():
@@ -187,6 +196,9 @@ for net, x in DIG_X.items():
     if net in pins:
         pins[net].append(("dig", x, 225.0, "pin"))
     m4_block.append((net, (x - 0.15, 224.76, x + 0.15, 225.76)))
+for _n, x in TIE_LOW.items():
+    pins["VGND"].append(("dig", x, 225.0, "pin"))
+    m4_block.append(("VGND", (x - 0.15, 224.76, x + 0.15, 225.76)))
 for net, x in STRIPES:
     m4_block.append((net, (x, 5.0, x + 2.0, 220.76)))
     pins.setdefault(net, []).append(("stripe", x + 1.0, 112.0, "stripe"))
@@ -288,6 +300,9 @@ for net, x in DIG_X.items():
     if net in pins:
         for j in range(DIG_DROP, NY):
             RES[(4, gi(x), j)] = net
+for x in TIE_LOW.values():          # tie-low drop columns belong to VGND
+    for j in range(DIG_DROP, NY):
+        RES[(4, gi(x), j)] = "VGND"
 for k, x in enumerate(UA_X):
     for j in range(1, UA_RISE + 1):
         RES[(4, gi(x), j)] = f"ua[{k}]"
@@ -495,7 +510,9 @@ def jog(nx, ny, x, y):
     longer ones are an L whose corner is filled."""
     h = WIRE / 2
     if abs(nx - x) <= 1.6 and abs(ny - y) <= 1.6:
-        box("metal4", min(nx, x) - h, min(ny, y) - h, max(nx, x) + h, max(ny, y) + h)
+        # the x-neighbours of an access node are reserved for this net (RES), so widening the pad
+        # to them is safe and closes same-net notches against a route that turns there
+        box("metal4", min(nx - 1 + h, x - h), min(ny, y) - h, max(nx + 1 - h, x + h), max(ny, y) + h)
     else:
         wire("metal4", (nx, ny), (x, ny)); wire("metal4", (x, ny), (x, y))
         box("metal4", x - h, ny - h, x + h, ny + h)
@@ -521,6 +538,40 @@ for net, geo, node in finish:
         if kind == "stack1":
             box("via1", x - 0.13, y - 0.13, x + 0.13, y + 0.13)
             box("metal1", x - 0.16, y - 0.16, x + 0.16, y + 0.16)
+
+# ---- redundant via3: stretch every single-cut top-level via3 to two cuts where the geometry allows
+# (lib/viadouble.py). Block geometry (met3/met4 and their vias) is loaded as obstacles; only top-level
+# via3 cuts are candidates. Additions flagged by the top DRC are listed in mag/via3_reject.txt.
+if os.environ.get("VIADOUBLE", "1") != "0":
+    sys.path.insert(0, f"{ROOT}/layout/lib")
+    import viadouble, klayout.db as kdb
+    sh = {}
+    for t in T:
+        b_, p_ = t.split("\n")
+        v_ = [round(float(q[:-2]) * 1000) for q in b_.split()[1:5]]
+        sh.setdefault(p_.split()[1], []).append(tuple(v_))
+    only = kdb.Region()
+    for b_ in sh.get("via3", []):
+        only.insert(kdb.Box(*b_))
+    for inst, (cell, _, _) in PLACE.items():
+        ox, oy = origin[inst]
+        for lay_ in ("metal3", "via2", "via3", "metal4", "mimcap", "mimcapcontact"):
+            for (a, b, c, d) in _mag_rects(CELLS[cell][0], (lay_,)):
+                sh.setdefault(lay_, []).append(tuple(round(v * 1000) for v in (a + ox, b + oy, c + ox, d + oy)))
+    for net, x in STRIPES:
+        sh.setdefault("metal4", []).append((round(x * 1000), 5000, round((x + 2) * 1000), 220760))
+    for x in UA_X:
+        sh.setdefault("metal4", []).append((round((x - 0.45) * 1000), 0, round((x + 0.45) * 1000), 5000))
+    rej_f = f"{ROOT}/mag/via3_reject.txt"
+    rej = {tuple(int(v) for v in l.split()) for l in open(rej_f)} if os.path.exists(rej_f) else set()
+    st = viadouble.double(sh, rej, only=only, kinds=("via3",))
+    VD_ADDED = sh.pop("_added")
+    for via_, c_, geo in VD_ADDED:
+        for lay_, (a, b, c, d) in sorted(geo, key=lambda g: g[0] == "via3"):
+            box(lay_, a / 1000, b / 1000, c / 1000, d / 1000)
+    json.dump([[c_[0], c_[1], [[g[0], list(g[1])] for g in geo]] for _, c_, geo in VD_ADDED],
+              open(f"{ROOT}/mag/via3_added.json", "w"))
+    print("via3 doubling:", st)
 
 with open(f"{ROOT}/mag/route_top.tcl", "w") as f:
     f.write("# generated by layout/top/route.py\n")
